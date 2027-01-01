@@ -58,6 +58,29 @@ uv run python experiment.py scans                    # results-scans.csv
 uv run python test_reader.py
 ```
 
+## Data set: rental laws
+
+Two laws from [Legalize](https://github.com/legalize-dev/legalize), which saves each reform of a law as a dated commit: the rental laws of Spain (Ley 29/1994) and Colombia (Ley 820 of 2003).
+
+| Part | What it has | Where |
+|:--|:--|:--|
+| Real changes | 160 articles of the law of Spain before and after a reform. In 71 of them a period changes, such as "3 years" | `data/laws/changes.jsonl`, made by `laws.py` |
+| Clauses against the law | 20 invented clauses in Spanish with the answer and the exact quote: 10 invalid, 6 valid, 4 changed by the law | [law-clauses.json](law-clauses.json) |
+
+"Changed by the law" means that the clause is allowed, but the law completes it. For example, a rental of one year in Spain can be extended by the tenant up to 5 years. Two clauses appear twice with different dates, because the law changed and so does the answer.
+
+```sh
+uv run python laws.py        # downloads 5 MB, writes the changes and checks each quote
+uv run python test_laws.py
+```
+
+**Checks.** Each quote is in the law that applied on the date of the contract. The 40 articles of Spain in force in 2013 and in 2023 are the same as in the official page of the BOE. The quotes of Colombia are also in the text of the Senado and of Función Pública.
+
+**Limits**
+- **No lawyer has reviewed the answers yet.** They are only about these two laws, and not about regional rules, decrees or court decisions.
+- From Colombia we only use the text in force. Its history in Legalize has gaps: two articles disappear for some years.
+- Spain approved, cancelled and approved again a large reform between 30 September and 7 October 2026, so 97 of the 160 changes are from those days. Results must be shown by reform, and not only as one total.
+
 ## What comes next
 
 The [plan](docs/PLAN.md): write the rules of the contract with a quote for each one, and warn when a change contradicts another clause. Not built yet.
@@ -66,4 +89,5 @@ The [plan](docs/PLAN.md): write the rules of the contract with a quote for each 
 
 - **The code of this repository** is under [Apache 2.0](LICENSE).
 - **OCRia-nano-1.5** is not completely open. It is free for research, personal use, and companies under US$2M in both revenue and funding. It cannot be used in a product that competes with LlamaParse or LlamaCloud. Read [its licence](https://huggingface.co/llamaindex/OCRia-nano/blob/main/LICENSE) before any commercial use. The model is downloaded by you and is not in this repository.
+- **The laws** are official texts. Source of the Spanish law: Agencia Estatal Boletín Oficial del Estado (https://www.boe.es). Source of the Colombian law: SUIN-Juriscol, Ministerio de Justicia y del Derecho. They come through Legalize, are not in this repository, and are not an official version.
 - **CUAD** is from The Atticus Project, licence CC BY 4.0. It is not in this repository either.

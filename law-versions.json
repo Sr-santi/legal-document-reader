@@ -1,0 +1,26 @@
+{
+ "es-rental": {"repo": "legalize-dev/legalize-es", "path": "es/91/BOE-A-1994-26003.md", "official": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003", "versions": [
+  {"commit": "e87fa97e4e60f4a2ada419b5c724b9a05d89ae52", "published": "1994-11-25", "effective": "1995-01-01", "reform": "BOE-A-1994-26003"},
+  {"commit": "74a785f74a65a55ed604fc0b250b1141fdfa8691", "published": "1996-12-31", "effective": "1997-01-01", "reform": "BOE-A-1996-29117"},
+  {"commit": "0e8340f212c33ca0a052357c1b624ff9177a8621", "published": "1998-12-31", "effective": "1999-01-01", "reform": "BOE-A-1998-30155"},
+  {"commit": "0dd1add08bc95a8b34ee1815fb68f03378f0847f", "published": "1999-12-30", "effective": "2000-01-01", "reform": "BOE-A-1999-24786"},
+  {"commit": "72df8f51d7ac452d405a2679248e09aeda4c81cd", "published": "2000-01-08", "effective": "2001-01-08", "reform": "BOE-A-2000-323"},
+  {"commit": "8ee68f012d6387f389729cbc2cb80c82d6c4320e", "published": "2009-11-24", "effective": "2009-12-24", "reform": "BOE-A-2009-18733"},
+  {"commit": "fcda0b31424958a4cc98df0d95fa6ae68b11c9e2", "published": "2010-12-23", "effective": "2011-01-01", "reform": "BOE-A-2010-19703"},
+  {"commit": "d74cb43d3d9a47e087b845404e962c42fdfa0556", "published": "2013-06-05", "effective": "2013-06-06", "reform": "BOE-A-2013-5941"},
+  {"commit": "3b96ec8367237439beb637033c94b7964e1b4183", "published": "2015-03-31", "effective": "2015-04-01", "reform": "BOE-A-2015-3443"},
+  {"commit": "9639e5d92546ed784c931c714ed8a60a699f3358", "published": "2018-12-18", "effective": "2018-12-19", "reform": "BOE-A-2018-17293"},
+  {"commit": "44e928a6bc402a0e4a724f4983574e14f22bd1b4", "published": "2019-01-24", "effective": "2019-01-24", "reform": "BOE-A-2019-799"},
+  {"commit": "842ebe54249482671a97d7fa58573f10c46d457c", "published": "2019-03-05", "effective": "2019-03-06", "reform": "BOE-A-2019-3108"},
+  {"commit": "15c208a8bf06bd2aecb948d4883aac4d880b7ffa", "published": "2023-05-25", "effective": "2023-05-26", "reform": "BOE-A-2023-12203"},
+  {"commit": "819da3a6700576f858661ae3e5413eea71a746f2", "published": "2026-09-30", "effective": "2026-10-01", "reform": "BOE-A-2026-20266"},
+  {"commit": "c8fdedeeb89c33b7c36bedc0bae44dd2612be509", "published": "2026-10-01", "effective": "2026-10-02", "reform": "BOE-A-2026-20385"},
+  {"commit": "1af2274b08b9ffeb619e2261ec7247ddabc60ac1", "published": "2026-10-02", "effective": "2026-10-02", "reform": "BOE-A-2026-20526"},
+  {"commit": "646762e8e642824c31129c94810984dae1f16740", "published": "2026-10-07", "effective": null, "reform": "BOE-A-2026-20822"},
+  {"commit": "b8bf32e9eb2ada35b1273d7995dc515b94f3e941", "published": "2026-10-07", "effective": "2026-10-08", "reform": "BOE-A-2026-20823"},
+  {"commit": "01708fca4f31431e92431bca11b33ffa176b29b1", "published": "2026-11-13", "effective": "2026-11-13", "reform": "BOE-A-2026-23754"}
+ ]},
+ "co-rental": {"repo": "legalize-dev/legalize-co", "path": "co/LEY-820-2003.md", "official": "https://www.suin-juriscol.gov.co/viewDocument.asp?id=1669010", "versions": [
+  {"commit": "850d83e6ac074b9d9c89a3117045d5c1acdd1608", "published": "2016-12-28", "effective": null, "reform": "1669010"}
+ ]}
+}

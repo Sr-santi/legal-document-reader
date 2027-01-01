@@ -43,7 +43,9 @@ Most of these ideas come from [Open Math Harness](https://github.com/openmathmod
 4. **Find contradictions.** Insert known ones, and count those found and the false alarms. Compare with asking the language model alone.
 5. **Propose changes** on a copy. The original is never edited. Export a list of changes.
 
-Later: search by meaning, a Spanish test set, the law as a second set of rules, use cases.
+6. **Check the contract against the law** of its date. The first data is ready: the [rental laws of Spain and Colombia](../README.md#data-set-rental-laws). Here the answer can also be "changed by the law".
+
+Later: search by meaning, contracts in Spanish, use cases.
 
 ## Speed
 
@@ -72,7 +74,7 @@ The real rules will be harder for the solver than the invented ones, so we measu
 ## Limits
 
 - "No contradiction" is only about the rules that were extracted. A wrong extraction gives a wrong check.
-- Outside this part: whether a condition really happened (was it paid?), and modelling the law.
+- Outside this part: whether a condition really happened (was it paid?), and modelling the law (step 6).
 
 ## Read before step 3
 
