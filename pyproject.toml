@@ -1,0 +1,12 @@
+[project]
+name = "legal-document-reader"
+version = "0.1.0"
+description = "Finds the clauses of a contract and shows where they are on the page"
+requires-python = ">=3.12"
+dependencies = ["liteparse>=2.23", "tantivy"]
+
+[tool.uv]
+package = false
+# Skip anything published in the last days: malicious uploads are usually caught within hours.
+exclude-newer = "2026-12-19T00:00:00Z"
+constraint-dependencies = ["litellm<0"]
