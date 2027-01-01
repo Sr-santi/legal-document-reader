@@ -58,6 +58,10 @@ uv run python experiment.py scans                    # results-scans.csv
 uv run python test_reader.py
 ```
 
+## What comes next
+
+The [plan](docs/PLAN.md): write the rules of the contract with a quote for each one, and warn when a change contradicts another clause. Not built yet.
+
 ## Licences
 
 - **The code of this repository** is under [Apache 2.0](LICENSE).

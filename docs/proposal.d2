@@ -1,0 +1,86 @@
+# The initial proposal, one example from start to end. Solid border: works today. Dashed: proposed, not built.
+vars: {d2-config: {layout-engine: tala; theme: 0; pad: 24; animate-interval: 8000ms; animate-duration: 400ms}}
+style.fill: "#ffffff"
+classes: {
+  built: {width: 250; height: 92; style: {font-size: 19; bold: true; font-color: "#10131a"; border-radius: 8; fill: "#ffffff"; stroke: "#10131a"; stroke-width: 2}}
+  llm: {width: 250; height: 92; style: {font-size: 19; bold: true; font-color: "#10131a"; border-radius: 8; fill: "#dfeaf4"; stroke: "#0b4f8a"; stroke-width: 2; stroke-dash: 4}}
+  code: {width: 250; height: 92; style: {font-size: 19; bold: true; font-color: "#10131a"; border-radius: 8; fill: "#ffffff"; stroke: "#5a5f6b"; stroke-width: 2; stroke-dash: 4}}
+  check: {width: 250; height: 92; style: {font-size: 19; bold: true; font-color: "#10131a"; border-radius: 8; fill: "#fbe6e8"; stroke: "#c1121f"; stroke-width: 2; stroke-dash: 4}}
+  person: {width: 250; height: 92; style: {font-size: 19; bold: true; font-color: "#ffffff"; border-radius: 8; fill: "#10131a"; stroke: "#10131a"; stroke-width: 2}}
+  e: {style: {font-size: 16; stroke: "#10131a"; font-color: "#10131a"}}
+}
+title: "From a contract to a checked change" {shape: text; near: top-center; style: {font-size: 28; bold: true; font-color: "#10131a"}}
+
+g: "" {
+  grid-rows: 3
+  grid-gap: 90
+  style: {fill: transparent; stroke: transparent}
+  pdf: "Contract\n(PDF or scan)" {class: built}
+  read: "Read the pages\n(OCRia-nano)" {class: built; style.opacity: 0.25}
+  split: "Split into clauses" {class: built; style.opacity: 0.25}
+  model: "Contract model\n(rules + quotes)" {class: code; style.opacity: 0.25}
+  quotes: "Simple checks\n(quotes, dates, names)" {class: code; style.opacity: 0.25}
+  extract: "Write the rules\n(language model)" {class: llm; style.opacity: 0.25}
+  solver: "Solver (Z3)\nlooks for contradictions" {class: check; style.opacity: 0.25}
+  lawyer: "Lawyer decides" {class: person; style.opacity: 0.25}
+  change: "Proposed change\n(a copy, not the original)" {class: llm; style.opacity: 0.25}
+}
+
+g.pdf -> g.read: "" {class: e; style.opacity: 0.2}
+g.read -> g.split: "" {class: e; style.opacity: 0.2}
+g.split -> g.extract: "" {class: e; style.opacity: 0.2}
+g.extract -> g.quotes: "" {class: e; style.opacity: 0.2}
+g.quotes -> g.model: "" {class: e; style.opacity: 0.2}
+g.model -> g.solver: "" {class: e; style.opacity: 0.2}
+g.change -> g.extract: "" {class: e; style.opacity: 0.2}
+g.solver -> g.lawyer: "" {class: e; style.opacity: 0.2}
+g.lawyer -> g.change: "" {class: e; style.opacity: 0.2}
+
+status: "1. Example (invented): clause 4 says \"pay within 30 days\".\nClause 9 says \"after 45 days unpaid, it is a breach\"" {near: bottom-center; width: 860; height: 88; style: {font-size: 21; font-color: "#10131a"; border-radius: 8; fill: "#f3f4f6"; stroke: "#10131a"}}
+
+steps: {
+  s2: {
+    status: "2. The pages are read once and split into clauses.\nEach one keeps its page and position"
+    g.read.style.opacity: 1
+    g.split.style.opacity: 1
+    (g.pdf -> g.read)[0].style: {opacity: 1; animated: true}
+    (g.read -> g.split)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. The language model writes the rules, each with its quote.\nCode removes any rule whose quote is not in the contract"
+    (g.pdf -> g.read)[0].style.animated: false
+    (g.read -> g.split)[0].style.animated: false
+    g.extract.style.opacity: 1
+    g.quotes.style.opacity: 1
+    (g.split -> g.extract)[0].style: {opacity: 1; animated: true}
+    (g.extract -> g.quotes)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. The solver checks the original first: 30 and 45 days fit.\nThe lawyer approves the model, and it is frozen"
+    (g.split -> g.extract)[0].style.animated: false
+    (g.extract -> g.quotes)[0].style.animated: false
+    g.model.style.opacity: 1
+    g.solver.style.opacity: 1
+    g.lawyer.style.opacity: 1
+    (g.quotes -> g.model)[0].style: {opacity: 1; animated: true}
+    (g.model -> g.solver)[0].style: {opacity: 1; animated: true}
+    (g.solver -> g.lawyer)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. The lawyer asks: \"give 60 days to pay\".\nThe change is made on a copy and checked again"
+    (g.model -> g.solver)[0].style.animated: false
+    (g.solver -> g.lawyer)[0].style.animated: false
+    g.change.style.opacity: 1
+    (g.lawyer -> g.change)[0].style: {opacity: 1; animated: true}
+    (g.change -> g.extract)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. Contradiction: on day 50 the payment is on time (clause 4)\nand also a breach (clause 9). The lawyer decides what to change"
+    (g.lawyer -> g.change)[0].style.animated: false
+    (g.change -> g.extract)[0].style.animated: false
+    (g.quotes -> g.model)[0].style.animated: false
+    (g.model -> g.solver)[0].style.animated: true
+    (g.solver -> g.lawyer)[0].style.animated: true
+    g.solver.style: {fill: "#c1121f"; font-color: "#ffffff"; stroke-dash: 0}
+  }
+}
