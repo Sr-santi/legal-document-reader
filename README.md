@@ -135,7 +135,8 @@ Repeat it:
 
 ```sh
 uv run --group bench python bench.py report    # the tables, from results-benchmarks.csv, free
-uv run --group bench python bench.py test      # needs OPENROUTER_API_KEY and the data
+cp .env.example .env                           # then write your OPENROUTER_API_KEY in .env
+uv run --env-file .env --group bench python bench.py test      # paid, needs the key and the data
 uv run --group bench python test_bench.py
 ```
 
