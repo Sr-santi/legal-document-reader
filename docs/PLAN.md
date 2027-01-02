@@ -46,12 +46,22 @@ Most of these ideas come from [Open Math Harness](https://github.com/openmathmod
 1. **Start the repository.** Done.
 2. **Answers with citations.** Measured: [second experiment](../README.md#second-experiment-are-the-answers-of-a-model-right). Not in the reader yet.
 3. **Extract the contract model** from 5 short public contracts. A person reviews each rule next to its quote.
-4. **Find contradictions.** Insert known ones, and count those found and the false alarms. Compare with asking the language model alone. The first measure says that the solver is a second opinion, not the judge: it gave fewer false warnings, but not better answers.
+4. **Find contradictions.** Insert known ones, and count those found and the false alarms. Compare with asking the language model alone. The first measure says that the solver is a second opinion, not the judge: it gave fewer false warnings, but not better answers. [Reading each contradiction again](../README.md#fewer-false-warnings-reading-each-contradiction-again) removes 41% of the wrong warnings and loses 14% of the real contradictions found, so warnings have two levels: confirmed and to check.
 5. **Propose changes** on a copy. The original is never edited. Export a list of changes.
 
 6. **Check the contract against the law** of its date. First measure done with the states of the US: the text of the law must always be given to the model. There are [examples](../README.md#examples-rental-laws) of Spain, Colombia and England to build the code. Here the answer can also be "changed by the law".
 
 Later: search by meaning, contracts in Spanish, use cases.
+
+## Review screen
+
+The tool needs a screen where a person reviews the contract. Not designed yet. First version:
+
+- **The contract on one side and the notes on the other,** aligned: each note is next to the clause that it cites, and a click goes to the exact sentence on the page.
+- **Two levels of warning:** confirmed, and to check.
+- **The person decides on each note:** accept, reject or comment. The progress shows what is left.
+- **Proposed changes** as before and after, on a copy.
+- The contract in its language, and the screen in the language of the user.
 
 ## Speed
 

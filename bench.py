@@ -9,6 +9,7 @@ us-states  yes or no questions about the housing law of the states of the US (De
 exams      questions with four options in Spanish, from exams of lawyers and judges (Mind the Gap: Bolivia, Colombia and Puerto Rico; SpaLawEx: Spain). The model does not see the law
 
 Our own extra measurements use a part of the same questions, and nobody else has published them:
+checked    the model reads again each contradiction that it found, and can take it back
 solver     the model writes rules and Z3 decides
 memory     the model does not see the law
 direct     the question is in Spanish and the document in English
@@ -56,6 +57,18 @@ For each statement choose:
 - NotMentioned: the contract does not settle it.
 Cite the numbers of all the sentences that prove the answer. Use an empty list for NotMentioned.
 JSON: {"answers": [{"id": "nda-1", "answer": "Entailment", "sentences": [12, 14]}, ...]} with every statement once. """ + COMMON
+CHECK = """You check warnings about a contract. Somebody says that the contract contradicts each statement below. Many of these warnings are wrong.
+For each one, look for the exact sentences that decide it, read their exceptions and definitions, and ask: can a party obey the contract while the statement is true?
+- Contradiction: no. A sentence of the contract makes the statement false.
+- Entailment: the contract says what the statement says, perhaps with limits or exceptions.
+- NotMentioned: the contract does not settle it, or only a guess would.
+Read each statement as a lawyer would, not word by word:
+- Examples in brackets do not all have to appear in the contract. One is enough.
+- Permission to use something only for the purpose of the contract is not a right over it, such as a licence or ownership.
+- A limit, a condition or an exception does not make a general statement false if its main point stands.
+- "May ... some" is false only if the contract forbids it in every case.
+Cite the numbers of the sentences that prove the answer. Use an empty list for NotMentioned.
+JSON: {"answers": [{"id": "nda-1", "reason": "one short sentence", "answer": "Contradiction", "sentences": [12]}, ...]} with every statement once. """ + COMMON
 FACTS = {  # what each statement says, written once by hand: the model cannot change it to fit the contract
     "nda-1": "all_confidential_information_must_be_expressly_identified", "nda-2": "only_technical_information_is_confidential", "nda-3": "verbal_information_can_be_confidential",
     "nda-4": ["not", "may_use_for_purposes_not_stated"], "nda-5": "may_share_with_some_employees", "nda-7": "may_share_with_some_third_parties", "nda-8": "must_notify_if_disclosure_is_required_by_law",
@@ -218,6 +231,25 @@ def nda(document, shown, way, method):
     return rows
 
 
+def checked(document, shown):
+    """The answers of nda(), after reading again only the contradictions."""
+    rows = [row | {"method": "checked"} for row in nda(document, shown, "document", "model")]
+    warned = {row["id"].split("/")[1]: row for row in rows if row["answer"] == "Contradiction"}
+    texts = [re.sub(r"\s+", " ", document["text"][a:b]) for a, b in document["spans"]]
+
+    def check(answer):
+        found = {row["id"]: row for row in answer["answers"]}
+        for name in warned:
+            if found[name]["answer"] not in LABELS or not all(isinstance(n, int) and 0 <= n < len(texts) for n in found[name]["sentences"]): raise ValueError
+        return found
+    user = "CONTRACT\n" + "\n".join(f"[{n}] {text}" for n, text in enumerate(texts)) + "\n\nSTATEMENTS\n" + "\n".join(f"{name}: {shown[name]}" for name in warned)
+    found = ask(CHECK, user, check) if warned else None
+    for name, row in warned.items() if found else ():
+        cited = set(found[name]["sentences"])
+        row.update(answer=found[name]["answer"], cited=len(cited), right=len(cited & set(document["annotation_sets"][0]["annotations"][name]["spans"])))
+    return rows
+
+
 # Laws
 
 def letters(text): return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", str(text)).lower())
@@ -305,6 +337,7 @@ def report(rows):
     heads = f"{'':28}{'answers':>8}{'right':>8}{'F1 contra.':>11}{'F1 support':>11}{'found':>12}{'warnings':>10}{'cites proof':>13}", f"{'':28}{'answers':>8}{'right':>8}{'macro F1':>11}{'quote is in the law':>21}"
     print("PUBLISHED TESTS\n\nContractNLI\n" + heads[0])
     contracts_row("model", pick("nda"))
+    if again := pick("nda", "checked"): contracts_row("model, warnings read again", again)
     print("\nDeonticBench housing\n" + heads[1])
     for name, ids in (("whole", None), ("hard", {r["id"] for r in rows if r["hard"] == "1"})):
         own = pick("us-states", "law", ids=ids)
@@ -327,7 +360,7 @@ def report(rows):
     for name, method, way in (("with the law", "law", "document"), ("without the law", "memory", "document"), ("asked in Spanish", "law", "direct"), ("Spanish, translated first", "law", "translate")):
         if own := pick("us-states", method, way, extra): states_row(name, own)
     print("\nright answers, difference in points with 95% range")
-    for name, benchmark, a, b in (("contracts: solver - model", "nda", ("solver",), ("model",)), ("contracts: Spanish - English", "nda", ("model", "direct"), ("model",)), ("contracts: translated - English", "nda", ("model", "translate"), ("model",)),
+    for name, benchmark, a, b in (("contracts: read again - model", "nda", ("checked",), ("model",)), ("contracts: solver - model", "nda", ("solver",), ("model",)), ("contracts: Spanish - English", "nda", ("model", "direct"), ("model",)), ("contracts: translated - English", "nda", ("model", "translate"), ("model",)),
                                   ("states: with law - without", "us-states", ("law",), ("memory",)), ("states: Spanish - English", "us-states", ("law", "direct"), ("law",)), ("states: translated - English", "us-states", ("law", "translate"), ("law",))):
         if pick(benchmark, *a) and pick(benchmark, *b): print(f"{name:34}{difference(pick(benchmark, *a), pick(benchmark, *b), accuracy)}")
 
@@ -337,6 +370,7 @@ def main(mode):
     documents, statements = contracts(mode)
     some = random.Random(0).sample(documents, 20 if mode == "dev" else EXTRA_CONTRACTS)
     jobs = [(nda, document, statements, "document", "model") for document in (some if mode == "dev" else documents)]
+    jobs += [(checked, document, statements) for document in (some if mode == "dev" else documents)]
     hard = {row["id"] for row in states("housing-hard")}
     if mode == "test":
         jobs += [(exam, *item) for item in exams()]

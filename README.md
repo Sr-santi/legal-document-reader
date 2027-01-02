@@ -111,7 +111,20 @@ uv run python test_laws.py
 - **In contracts and US housing, the model is below the best published results.** The best ones of ContractNLI were trained for that task with 423 contracts, and ours was not trained. The best one of DeonticBench writes a program with examples in the prompt; ours answers directly.
 - **In the exams in Spanish, it is at the level of the best published result.** By country: Bolivia 82.5%, Colombia 82.6%, Puerto Rico 82.9%. The exams measure what the model knows about law, not how it reads a contract: it did not see the law. The paper tested older models, with another prompt.
 - **The citations are good:** when the answer about a contract is right, it cites a correct sentence 98.7% of the time. The paper of ContractNLI measures citations in another way, so we cannot compare.
-- **Contradictions are the weak part.** It finds 159 of 220, but gives 281 warnings.
+- **Contradictions are the weak part.** It finds 159 of 220, but gives 281 warnings: 122 are wrong according to the benchmark.
+
+### Fewer false warnings: reading each contradiction again
+
+The model reads the contract again only for the contradictions that it found, and can take them back. We chose the instructions with the 61 development contracts, and then ran the 123 test contracts once.
+
+| 123 test contracts | Real contradictions found | Wrong warnings | Warnings that are right | F1 of the paper |
+|:--|--:|--:|--:|--:|
+| One reading | **159** of 220 | 122 | 57% | **0.231** |
+| With the second reading | 137 of 220 | **72** | **66%** | 0.178 |
+
+- **It is a trade, not a better score.** It removes 50 wrong warnings and loses 22 real contradictions. Counting all the answers together, the F1 does not change (0.635 and 0.639).
+- **So the tool should not delete a warning.** It can show two levels: 209 confirmed (66% right) and 72 to check (31% right).
+- **Some warnings that count as wrong look right to us.** For example, a contract says "The contractor will not retain any copies", and the benchmark says that it does not mention whether copies can be kept. We did not change any answer of the benchmark.
 
 ### Our extra measurements
 
