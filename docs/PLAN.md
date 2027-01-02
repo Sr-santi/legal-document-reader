@@ -55,7 +55,7 @@ Later: search by meaning, contracts in Spanish, use cases.
 
 ## Review screen
 
-The tool needs a screen where a person reviews the contract. Not designed yet. First version:
+A person reviews the contract on a screen. There is a [prototype](../review/index.html) with three public contracts and saved answers, in the style of [Papers with Code](https://paperswithcode.co/). Next: connect it to the reader, to open a new contract.
 
 - **The contract on one side and the notes on the other,** aligned: each note is next to the clause that it cites, and a click goes to the exact sentence on the page.
 - **Two levels of warning:** confirmed, and to check.

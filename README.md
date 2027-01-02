@@ -83,6 +83,17 @@ uv run python test_laws.py
 - From Colombia and England we only use the text in force. The history of Colombia in Legalize has gaps, and the versions of the English law only change the format.
 - Spain approved, cancelled and approved again a large reform between 30 September and 7 October 2026, so 97 of the 160 changes are from those days. Results must be shown by reform, and not only as one total.
 
+## Review screen (prototype)
+
+Open [`review/index.html`](review/index.html) in a browser. It shows three public contracts of ContractNLI with the saved answers of the model:
+
+- Each note is next to its clause, and opens the exact sentence that it cites.
+- A warning is **confirmed** or **to check**, and a person marks it as valid or false, with a comment.
+- An accepted change shows on a copy, as before and after. These changes are examples written by hand.
+- The contract stays in its language. The screen is in English or Spanish.
+
+The look follows [Papers with Code](https://paperswithcode.co/). The decisions stay in the browser. It does not read a new contract yet.
+
 ## Second experiment: are the answers of a model right?
 
 **The score uses only published benchmarks.** Nobody in this project wrote their questions or their answers.
