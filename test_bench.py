@@ -18,6 +18,8 @@ def test_statements(): assert bench.FACTS.keys() == bench.STATEMENTS_ES.keys()
 def test_scores():
     rows = [dict(gold=g, answer=a) for g, a in (("Contradiction", "Contradiction"), ("Contradiction", "NotMentioned"), ("Entailment", "Contradiction"), ("Entailment", "Entailment"))]
     assert bench.accuracy(rows) == .5 and bench.f1(rows, "Contradiction") == .5
+    two = [row | {"id": f"1/{name}"} for row, name in zip(rows, ("nda-1", "nda-1", "nda-2", "nda-2"))]
+    assert abs(bench.f1_paper(two, "Contradiction") - (2 / 3 + 0) / 2) < 1e-9
 
 
 if __name__ == "__main__":

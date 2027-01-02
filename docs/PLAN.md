@@ -36,6 +36,11 @@ Most of these ideas come from [Open Math Harness](https://github.com/openmathmod
 - **Three answers:** contradiction (with its clauses), none found, or not decided. An error or a timeout is always "not decided".
 - **Code writes the Z3 rules,** not the language model.
 
+## How we measure
+
+- **Only published and reviewed benchmarks count as a score,** complete and with their own formulas. What we write ourselves is only an example or a comparison of our own options.
+- Today: ContractNLI and DeonticBench. Next: [CUAD](https://arxiv.org/abs/2103.06268), where lawyers marked the clauses of 510 contracts, and the Chilean contracts in Spanish if their authors share them.
+
 ## Steps
 
 1. **Start the repository.** Done.
@@ -44,7 +49,7 @@ Most of these ideas come from [Open Math Harness](https://github.com/openmathmod
 4. **Find contradictions.** Insert known ones, and count those found and the false alarms. Compare with asking the language model alone. The first measure says that the solver is a second opinion, not the judge: it gave fewer false warnings, but not better answers.
 5. **Propose changes** on a copy. The original is never edited. Export a list of changes.
 
-6. **Check the contract against the law** of its date. First measure done with Spain, Colombia, England and the states of the US: the text of the law must always be given to the model. Here the answer can also be "changed by the law".
+6. **Check the contract against the law** of its date. First measure done with the states of the US: the text of the law must always be given to the model. There are [examples](../README.md#examples-rental-laws) of Spain, Colombia and England to build the code. Here the answer can also be "changed by the law".
 
 Later: search by meaning, contracts in Spanish, use cases.
 
