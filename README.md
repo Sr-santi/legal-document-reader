@@ -91,6 +91,8 @@ uv run python test_laws.py
 |:--|:--|:--|
 | [ContractNLI](https://arxiv.org/abs/2110.01799) (Findings of EMNLP 2021), test set | 123 confidentiality agreements (NDAs), 17 statements each: does the contract support, contradict or not mention it? | A language researcher with trained helpers. Paralegals reviewed the statements. Not lawyers |
 | [DeonticBench](https://arxiv.org/abs/2604.04443), housing (v2.0) | 759 yes or no questions about the housing laws of the states of the US, 70 of them hard | Taken from Housing Statute QA, and checked again by the authors |
+| [Mind the Gap](https://proceedings.mlr.press/v356/manrique26a.html) (AI for Law workshop, ICML 2026) | 458 exam questions in Spanish with four options: Bolivia, Colombia and Puerto Rico | The question bank of the judiciary of Bolivia, practice booklets for the exam of lawyers of Colombia, and materials of the bar exam board of Puerto Rico |
+| [SpaLawEx](https://huggingface.co/datasets/LenguajeNaturalAI/SpaLawEx) (used in [La Leaderboard](https://arxiv.org/abs/2507.00999)) | 119 exam questions in Spanish with four options: Spain | The exams to become a lawyer in Spain, 2022 and 2023 |
 
 **A document is never translated.** It is read, analysed and quoted in the language in which it was written. Only the conversation with the user is in the language of the user.
 
@@ -102,9 +104,12 @@ uv run python test_laws.py
 | ContractNLI, contradictions (F1) | **0.231** | 0.389 |
 | ContractNLI, supported statements (F1) | **0.752** | 0.855 |
 | DeonticBench housing, hard questions (macro F1) | **62.9** (50.6 to 74.2) | 72.6 |
-| DeonticBench housing, all the questions | Not complete yet | Not in the paper |
+| DeonticBench housing, all the questions (macro F1) | **88.4** | Not in the paper |
+| Mind the Gap, right answers | **82.5%** (79.0 to 86.0) | 79.7% |
+| SpaLawEx, right answers | **84.0%** (77.3 to 89.9) | We did not find one |
 
-- **The model is below the best published results.** The best ones of ContractNLI were trained for that task with 423 contracts, and ours was not trained. The best one of DeonticBench writes a program with examples in the prompt; ours answers directly.
+- **In contracts and US housing, the model is below the best published results.** The best ones of ContractNLI were trained for that task with 423 contracts, and ours was not trained. The best one of DeonticBench writes a program with examples in the prompt; ours answers directly.
+- **In the exams in Spanish, it is at the level of the best published result.** By country: Bolivia 82.5%, Colombia 82.6%, Puerto Rico 82.9%. The exams measure what the model knows about law, not how it reads a contract: it did not see the law. The paper tested older models, with another prompt.
 - **The citations are good:** when the answer about a contract is right, it cites a correct sentence 98.7% of the time. The paper of ContractNLI measures citations in another way, so we cannot compare.
 - **Contradictions are the weak part.** It finds 159 of 220, but gives 281 warnings.
 
@@ -125,7 +130,7 @@ They use a part of the same questions (60 contracts, 150 questions about laws). 
 - **The solver does not give better answers:** -3.3 points (-6.9 to +0.1). It can work as a second opinion: when the two agree (80.4%), 85.9% are right. When they do not, the model is right in 54.5%.
 
 **Limits**
-- **No benchmark in Spanish yet.** The best one that we found is [Chilean Abusive Terms of Service](https://github.com/crispchris/ChileanAbusiveTermsOfService): 50 real contracts, reviewed by two Chilean legal experts. Its authors share it on request.
+- **No benchmark in Spanish with contracts.** We did not find a public one: the exams only measure legal knowledge.
 - The model may have seen these public benchmarks during its training, and then the scores would be too good.
 - When a statement has no contradiction in the test and the model warns of none, its F1 counts as 0. The paper does not say what it does.
 - We wrote the Spanish statements about contracts, and the same model translated the questions about laws.
@@ -140,7 +145,7 @@ uv run --env-file .env --group bench python bench.py test      # paid, needs the
 uv run --group bench python test_bench.py
 ```
 
-The data goes in `data/`: `contract-nli/contract-nli.zip` ([download](https://stanfordnlp.github.io/contract-nli/resources/contract-nli.zip)), `deonticbench/housing.parquet` ([download](https://huggingface.co/datasets/gydou/DeonticBench/resolve/main/housing/whole-00000-of-00001.parquet)) and `deonticbench/housing-hard.parquet` ([download](https://huggingface.co/datasets/gydou/DeonticBench/resolve/main/housing/hard-00000-of-00001.parquet)). Create also the folder `data/answers`.
+The data goes in `data/`: `contract-nli/contract-nli.zip` ([download](https://stanfordnlp.github.io/contract-nli/resources/contract-nli.zip)), `deonticbench/housing.parquet` ([download](https://huggingface.co/datasets/gydou/DeonticBench/resolve/main/housing/whole-00000-of-00001.parquet)) and `deonticbench/housing-hard.parquet` ([download](https://huggingface.co/datasets/gydou/DeonticBench/resolve/main/housing/hard-00000-of-00001.parquet)). The exams are `exams-latam/{bolivia,colombia,puertorico}.json` ([download](https://github.com/Ruframapi/ICML-AI4Law-Paper/tree/HEAD/Questions), files `*_banco_de_preguntas_completo.json`, without a licence) and `exams-spain/spalawex.parquet` ([download](https://huggingface.co/datasets/LenguajeNaturalAI/SpaLawEx/resolve/main/data/train-00000-of-00001.parquet), CC BY-NC-SA 4.0). We do not copy their questions here. Create also the folder `data/answers`.
 
 We also checked [CLAUSE](https://github.com/clause-legal/clause-legal.github.io), a set of contracts with inserted contradictions, and did not use it. In 12 random cases out of 545 we did not find a clear contradiction.
 

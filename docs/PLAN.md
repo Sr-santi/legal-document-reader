@@ -39,7 +39,7 @@ Most of these ideas come from [Open Math Harness](https://github.com/openmathmod
 ## How we measure
 
 - **Only published and reviewed benchmarks count as a score,** complete and with their own formulas. What we write ourselves is only an example or a comparison of our own options.
-- Today: ContractNLI and DeonticBench. Next: [CUAD](https://arxiv.org/abs/2103.06268), where lawyers marked the clauses of 510 contracts, and the Chilean contracts in Spanish if their authors share them.
+- Today: ContractNLI, DeonticBench, and two sets of exams in Spanish (Mind the Gap and SpaLawEx). Next: [CUAD](https://arxiv.org/abs/2103.06268), where lawyers marked the clauses of 510 contracts. Later, when the tool writes complete answers: [Global Legal Bench](https://huggingface.co/datasets/legalbenchmarks/glb), with work designed by lawyers, 3 of its 20 tasks in Spanish.
 
 ## Steps
 

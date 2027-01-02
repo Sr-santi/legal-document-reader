@@ -6,6 +6,7 @@ uv run --group bench python bench.py report   prints the tables from results-ben
 
 nda        does the contract support, contradict or not mention a statement? (ContractNLI, the 123 test contracts)
 us-states  yes or no questions about the housing law of the states of the US (DeonticBench housing, and its hard part)
+exams      questions with four options in Spanish, from exams of lawyers and judges (Mind the Gap: Bolivia, Colombia and Puerto Rico; SpaLawEx: Spain). The model does not see the law
 
 Our own extra measurements use a part of the same questions, and nobody else has published them:
 solver     the model writes rules and Z3 decides
@@ -76,6 +77,9 @@ How to write them:
 JSON: {"answers": [{"id": "nda-1", "sentences": [12], "contract": [...]}, ...]} with every statement once. """ + COMMON
 STATE = """You answer a yes or no question about the housing law of one state of the United States in 2021.
 JSON: {"answer": "yes", "quote": "exact words of the law, in its original language"}. """ + COMMON
+EXAM = """Respondes una pregunta de un examen de derecho con varias opciones. Solo una es la correcta según el derecho del país que se indica.
+JSON: {"answer": "A"}, con la letra de la opción correcta. Responde siempre con una letra, aunque tengas dudas."""
+EXAMS = {"bolivia": "Bolivia", "colombia": "Colombia", "puertorico": "Puerto Rico", "spain": "España"}
 TO_SPANISH = """Translate each numbered text into legal Spanish. Keep the meaning, the numbers, the blanks and the defined terms: Receiving Party = Parte Receptora, Disclosing Party = Parte Divulgadora, Confidential Information = Información Confidencial, Agreement = Acuerdo. Do not correct, explain or complete the text.
 JSON: {"texts": {"0": "...", "1": "..."}} with every number once. """ + COMMON
 TO_ENGLISH = """Translate each numbered question or statement of a user into legal English, to search for it in a document in English. Use the words that an English legal document would use. Keep the meaning, the numbers and the difference between "may" and "shall". Do not answer, correct or complete the text.
@@ -241,6 +245,24 @@ def state(item, way, method):
     return one_answer("us-states", item["id"], item["state"], way, method, item["label"], ("yes", "no"), STATE, user, item["statutes"])
 
 
+# Exams
+
+def exams():
+    """[(country, number, question, {letter: option}, right letter)]"""
+    import pyarrow.parquet as parquet
+    found = []
+    for country in ("bolivia", "colombia", "puertorico"):
+        data = json.loads((HERE / "data" / "exams-latam" / f"{country}.json").read_text())
+        found += [(country, item["id"], item["statement"], item["options"], item["correct_answer"]) for item in (data if isinstance(data, list) else data["questions"])]
+    spain = parquet.read_table(HERE / "data" / "exams-spain" / "spalawex.parquet").to_pylist()
+    return found + [("spain", n, item["question"], dict(zip("ABCD", item["choices"])), item["answer"]) for n, item in enumerate(spain, 1)]
+
+
+def exam(country, number, question, options, gold):
+    user = f"País: {EXAMS[country]}\nPregunta: {question}\n" + "\n".join(f"{letter}. {text}" for letter, text in options.items())
+    return one_answer("exams", f"{country}/{number}", country, "document", "memory", gold, tuple(options) or tuple("ABCD"), EXAM, user, "")
+
+
 # Results
 
 def f1(rows, label):
@@ -288,6 +310,11 @@ def report(rows):
         own = pick("us-states", "law", ids=ids)
         if len(own) == (70 if ids else 759): states_row(name, own)
         else: print(f"{name:28}not complete: {len(own)} answers")  # the hard ones go first, so a part is not a fair sample
+    print(f"\nExams in Spanish, without the law\n{'':28}{'answers':>8}{'right':>8}   95% range")
+    for name, countries in [(country, [country]) for country in EXAMS] + [("Mind the Gap, all", ["bolivia", "colombia", "puertorico"])]:
+        if own := [r for r in pick("exams", "memory") if r["group"] in countries]:
+            drawn = sorted(100 * accuracy(random.Random(n).choices(own, k=len(own))) for n in range(2000))
+            print(f"{name:28}{len(own):8}{100 * accuracy(own):7.1f}%   {drawn[50]:.1f} to {drawn[1950]:.1f}")
     print("\nOUR EXTRA MEASUREMENTS, with a part of the same questions\n\n" + heads[0])
     extra = {r["id"] for r in pick("nda", "solver")}
     for name, method, way in (("model", "model", "document"), ("model and solver", "solver", "document"), ("asked in Spanish", "model", "direct"), ("Spanish, translated first", "model", "translate")):
@@ -312,6 +339,7 @@ def main(mode):
     jobs = [(nda, document, statements, "document", "model") for document in (some if mode == "dev" else documents)]
     hard = {row["id"] for row in states("housing-hard")}
     if mode == "test":
+        jobs += [(exam, *item) for item in exams()]
         questions = states()
         drawn = random.Random(0).sample(questions, EXTRA_STATES)
         jobs += [(state, item, "document", "law") for item in sorted(questions, key=lambda item: item["id"] not in hard)]  # the hard ones first

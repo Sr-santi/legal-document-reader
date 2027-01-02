@@ -2090,6 +2090,583 @@ nda,611/nda-8,611,document,model,Entailment,Entailment,1,1,0
 nda,611/nda-13,611,document,model,Entailment,Entailment,1,1,0
 nda,611/nda-5,611,document,model,Entailment,NotMentioned,0,0,0
 nda,611/nda-4,611,document,model,Entailment,Entailment,1,1,0
+exams,bolivia/1,bolivia,document,memory,A,D,0,0,0
+exams,bolivia/2,bolivia,document,memory,B,A,0,0,0
+exams,bolivia/3,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/4,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/5,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/6,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/7,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/8,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/9,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/10,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/11,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/12,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/13,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/14,bolivia,document,memory,A,D,0,0,0
+exams,bolivia/15,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/16,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/17,bolivia,document,memory,B,D,0,0,0
+exams,bolivia/18,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/19,bolivia,document,memory,B,A,0,0,0
+exams,bolivia/20,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/21,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/22,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/23,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/24,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/25,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/26,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/27,bolivia,document,memory,B,A,0,0,0
+exams,bolivia/28,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/29,bolivia,document,memory,A,C,0,0,0
+exams,bolivia/30,bolivia,document,memory,B,A,0,0,0
+exams,bolivia/31,bolivia,document,memory,C,A,0,0,0
+exams,bolivia/32,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/33,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/34,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/35,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/36,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/37,bolivia,document,memory,C,B,0,0,0
+exams,bolivia/38,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/39,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/40,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/41,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/42,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/43,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/44,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/45,bolivia,document,memory,B,A,0,0,0
+exams,bolivia/46,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/47,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/48,bolivia,document,memory,B,C,0,0,0
+exams,bolivia/49,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/50,bolivia,document,memory,B,C,0,0,0
+exams,bolivia/51,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/52,bolivia,document,memory,A,D,0,0,0
+exams,bolivia/53,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/54,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/55,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/56,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/57,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/58,bolivia,document,memory,B,D,0,0,0
+exams,bolivia/59,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/60,bolivia,document,memory,D,C,0,0,0
+exams,bolivia/61,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/62,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/63,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/64,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/65,bolivia,document,memory,B,D,0,0,0
+exams,bolivia/66,bolivia,document,memory,C,B,0,0,0
+exams,bolivia/67,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/68,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/69,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/70,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/71,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/72,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/73,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/74,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/75,bolivia,document,memory,C,D,0,0,0
+exams,bolivia/76,bolivia,document,memory,B,C,0,0,0
+exams,bolivia/77,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/78,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/79,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/80,bolivia,document,memory,A,D,0,0,0
+exams,bolivia/81,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/82,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/83,bolivia,document,memory,B,C,0,0,0
+exams,bolivia/84,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/85,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/86,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/87,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/88,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/89,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/90,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/91,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/92,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/93,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/94,bolivia,document,memory,B,C,0,0,0
+exams,bolivia/95,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/96,bolivia,document,memory,A,D,0,0,0
+exams,bolivia/97,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/98,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/99,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/100,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/101,bolivia,document,memory,C,A,0,0,0
+exams,bolivia/102,bolivia,document,memory,A,D,0,0,0
+exams,bolivia/103,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/104,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/105,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/106,bolivia,document,memory,A,B,0,0,0
+exams,bolivia/107,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/108,bolivia,document,memory,B,D,0,0,0
+exams,bolivia/109,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/110,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/111,bolivia,document,memory,A,C,0,0,0
+exams,bolivia/112,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/113,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/114,bolivia,document,memory,B,D,0,0,0
+exams,bolivia/115,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/116,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/117,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/118,bolivia,document,memory,D,B,0,0,0
+exams,bolivia/119,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/120,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/121,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/122,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/123,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/124,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/125,bolivia,document,memory,B,D,0,0,0
+exams,bolivia/126,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/127,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/128,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/129,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/130,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/131,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/132,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/133,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/134,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/135,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/136,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/137,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/138,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/139,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/140,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/141,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/142,bolivia,document,memory,D,C,0,0,0
+exams,bolivia/143,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/144,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/145,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/146,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/147,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/148,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/149,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/150,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/151,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/152,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/153,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/154,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/155,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/156,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/157,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/158,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/159,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/160,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/161,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/162,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/163,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/164,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/165,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/166,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/167,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/168,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/169,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/170,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/171,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/172,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/173,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/174,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/175,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/176,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/177,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/178,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/179,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/180,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/181,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/182,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/183,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/184,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/185,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/186,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/187,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/188,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/189,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/190,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/191,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/192,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/193,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/194,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/195,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/196,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/197,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/198,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/199,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/200,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/201,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/202,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/203,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/204,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/205,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/206,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/207,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/208,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/209,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/210,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/211,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/212,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/213,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/214,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/215,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/216,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/217,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/218,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/219,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/220,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/221,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/222,bolivia,document,memory,A,D,0,0,0
+exams,bolivia/223,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/224,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/225,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/226,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/227,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/228,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/229,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/230,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/231,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/232,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/233,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/234,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/235,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/236,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/237,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/238,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/239,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/240,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/241,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/242,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/243,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/244,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/245,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/246,bolivia,document,memory,D,B,0,0,0
+exams,bolivia/247,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/248,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/249,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/250,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/251,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/252,bolivia,document,memory,B,A,0,0,0
+exams,bolivia/253,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/254,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/255,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/256,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/257,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/258,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/259,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/260,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/261,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/262,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/263,bolivia,document,memory,C,A,0,0,0
+exams,bolivia/264,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/265,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/266,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/267,bolivia,document,memory,A,B,0,0,0
+exams,bolivia/268,bolivia,document,memory,C,B,0,0,0
+exams,bolivia/269,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/270,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/271,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/272,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/273,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/274,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/275,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/276,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/277,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/278,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/279,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/280,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/281,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/282,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/283,bolivia,document,memory,D,A,0,0,0
+exams,bolivia/284,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/285,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/286,bolivia,document,memory,D,C,0,0,0
+exams,bolivia/287,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/288,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/289,bolivia,document,memory,A,C,0,0,0
+exams,bolivia/290,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/291,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/292,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/293,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/294,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/295,bolivia,document,memory,A,B,0,0,0
+exams,bolivia/296,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/297,bolivia,document,memory,D,D,0,0,0
+exams,bolivia/298,bolivia,document,memory,A,C,0,0,0
+exams,bolivia/299,bolivia,document,memory,A,A,0,0,0
+exams,bolivia/300,bolivia,document,memory,C,C,0,0,0
+exams,bolivia/301,bolivia,document,memory,B,B,0,0,0
+exams,bolivia/302,bolivia,document,memory,D,D,0,0,0
+exams,colombia/1,colombia,document,memory,B,B,0,0,0
+exams,colombia/2,colombia,document,memory,A,A,0,0,0
+exams,colombia/3,colombia,document,memory,B,B,0,0,0
+exams,colombia/4,colombia,document,memory,A,A,0,0,0
+exams,colombia/5,colombia,document,memory,B,B,0,0,0
+exams,colombia/6,colombia,document,memory,B,B,0,0,0
+exams,colombia/7,colombia,document,memory,A,A,0,0,0
+exams,colombia/8,colombia,document,memory,A,A,0,0,0
+exams,colombia/9,colombia,document,memory,B,A,0,0,0
+exams,colombia/10,colombia,document,memory,B,B,0,0,0
+exams,colombia/11,colombia,document,memory,B,B,0,0,0
+exams,colombia/12,colombia,document,memory,A,B,0,0,0
+exams,colombia/13,colombia,document,memory,B,B,0,0,0
+exams,colombia/14,colombia,document,memory,A,A,0,0,0
+exams,colombia/15,colombia,document,memory,D,D,0,0,0
+exams,colombia/16,colombia,document,memory,B,B,0,0,0
+exams,colombia/17,colombia,document,memory,A,A,0,0,0
+exams,colombia/18,colombia,document,memory,B,B,0,0,0
+exams,colombia/19,colombia,document,memory,A,A,0,0,0
+exams,colombia/20,colombia,document,memory,B,B,0,0,0
+exams,colombia/21,colombia,document,memory,A,A,0,0,0
+exams,colombia/22,colombia,document,memory,C,A,0,0,0
+exams,colombia/23,colombia,document,memory,A,A,0,0,0
+exams,colombia/24,colombia,document,memory,A,B,0,0,0
+exams,colombia/25,colombia,document,memory,B,A,0,0,0
+exams,colombia/26,colombia,document,memory,C,C,0,0,0
+exams,colombia/27,colombia,document,memory,A,A,0,0,0
+exams,colombia/28,colombia,document,memory,A,A,0,0,0
+exams,colombia/29,colombia,document,memory,D,A,0,0,0
+exams,colombia/30,colombia,document,memory,C,A,0,0,0
+exams,colombia/31,colombia,document,memory,A,A,0,0,0
+exams,colombia/32,colombia,document,memory,A,A,0,0,0
+exams,colombia/33,colombia,document,memory,B,A,0,0,0
+exams,colombia/34,colombia,document,memory,C,C,0,0,0
+exams,colombia/35,colombia,document,memory,A,A,0,0,0
+exams,colombia/36,colombia,document,memory,B,B,0,0,0
+exams,colombia/37,colombia,document,memory,A,A,0,0,0
+exams,colombia/38,colombia,document,memory,C,B,0,0,0
+exams,colombia/39,colombia,document,memory,B,A,0,0,0
+exams,colombia/40,colombia,document,memory,B,B,0,0,0
+exams,colombia/41,colombia,document,memory,A,A,0,0,0
+exams,colombia/42,colombia,document,memory,B,B,0,0,0
+exams,colombia/43,colombia,document,memory,A,A,0,0,0
+exams,colombia/44,colombia,document,memory,A,A,0,0,0
+exams,colombia/45,colombia,document,memory,A,A,0,0,0
+exams,colombia/46,colombia,document,memory,C,C,0,0,0
+exams,colombia/47,colombia,document,memory,A,B,0,0,0
+exams,colombia/48,colombia,document,memory,B,B,0,0,0
+exams,colombia/49,colombia,document,memory,B,B,0,0,0
+exams,colombia/50,colombia,document,memory,C,C,0,0,0
+exams,colombia/51,colombia,document,memory,D,D,0,0,0
+exams,colombia/52,colombia,document,memory,C,B,0,0,0
+exams,colombia/53,colombia,document,memory,A,A,0,0,0
+exams,colombia/54,colombia,document,memory,B,A,0,0,0
+exams,colombia/55,colombia,document,memory,A,A,0,0,0
+exams,colombia/56,colombia,document,memory,A,A,0,0,0
+exams,colombia/57,colombia,document,memory,B,B,0,0,0
+exams,colombia/58,colombia,document,memory,A,A,0,0,0
+exams,colombia/59,colombia,document,memory,A,A,0,0,0
+exams,colombia/60,colombia,document,memory,B,B,0,0,0
+exams,colombia/61,colombia,document,memory,B,B,0,0,0
+exams,colombia/62,colombia,document,memory,A,A,0,0,0
+exams,colombia/63,colombia,document,memory,A,B,0,0,0
+exams,colombia/64,colombia,document,memory,B,B,0,0,0
+exams,colombia/65,colombia,document,memory,B,B,0,0,0
+exams,colombia/66,colombia,document,memory,A,A,0,0,0
+exams,colombia/67,colombia,document,memory,A,A,0,0,0
+exams,colombia/68,colombia,document,memory,B,B,0,0,0
+exams,colombia/69,colombia,document,memory,C,C,0,0,0
+exams,colombia/70,colombia,document,memory,A,C,0,0,0
+exams,colombia/71,colombia,document,memory,C,C,0,0,0
+exams,colombia/72,colombia,document,memory,D,D,0,0,0
+exams,colombia/73,colombia,document,memory,A,D,0,0,0
+exams,colombia/74,colombia,document,memory,B,B,0,0,0
+exams,colombia/75,colombia,document,memory,C,C,0,0,0
+exams,colombia/76,colombia,document,memory,B,B,0,0,0
+exams,colombia/77,colombia,document,memory,B,A,0,0,0
+exams,colombia/78,colombia,document,memory,D,D,0,0,0
+exams,colombia/79,colombia,document,memory,B,A,0,0,0
+exams,colombia/80,colombia,document,memory,A,A,0,0,0
+exams,colombia/81,colombia,document,memory,A,A,0,0,0
+exams,colombia/82,colombia,document,memory,D,D,0,0,0
+exams,colombia/83,colombia,document,memory,B,A,0,0,0
+exams,colombia/84,colombia,document,memory,A,B,0,0,0
+exams,colombia/85,colombia,document,memory,A,A,0,0,0
+exams,colombia/86,colombia,document,memory,D,D,0,0,0
+exams,colombia/87,colombia,document,memory,C,C,0,0,0
+exams,colombia/88,colombia,document,memory,D,D,0,0,0
+exams,colombia/89,colombia,document,memory,A,A,0,0,0
+exams,colombia/90,colombia,document,memory,D,D,0,0,0
+exams,colombia/91,colombia,document,memory,D,D,0,0,0
+exams,colombia/92,colombia,document,memory,B,B,0,0,0
+exams,colombia/93,colombia,document,memory,C,C,0,0,0
+exams,colombia/94,colombia,document,memory,D,D,0,0,0
+exams,colombia/95,colombia,document,memory,B,B,0,0,0
+exams,colombia/96,colombia,document,memory,D,D,0,0,0
+exams,colombia/97,colombia,document,memory,A,A,0,0,0
+exams,colombia/98,colombia,document,memory,B,B,0,0,0
+exams,colombia/99,colombia,document,memory,B,B,0,0,0
+exams,colombia/100,colombia,document,memory,C,C,0,0,0
+exams,colombia/101,colombia,document,memory,B,B,0,0,0
+exams,colombia/102,colombia,document,memory,C,C,0,0,0
+exams,colombia/103,colombia,document,memory,B,B,0,0,0
+exams,colombia/104,colombia,document,memory,C,C,0,0,0
+exams,colombia/105,colombia,document,memory,C,C,0,0,0
+exams,colombia/106,colombia,document,memory,C,C,0,0,0
+exams,colombia/107,colombia,document,memory,B,B,0,0,0
+exams,colombia/108,colombia,document,memory,D,D,0,0,0
+exams,colombia/109,colombia,document,memory,B,B,0,0,0
+exams,colombia/110,colombia,document,memory,B,B,0,0,0
+exams,colombia/111,colombia,document,memory,C,C,0,0,0
+exams,colombia/112,colombia,document,memory,B,B,0,0,0
+exams,colombia/113,colombia,document,memory,C,C,0,0,0
+exams,colombia/114,colombia,document,memory,C,C,0,0,0
+exams,colombia/115,colombia,document,memory,C,C,0,0,0
+exams,puertorico/1,puertorico,document,memory,A,A,0,0,0
+exams,puertorico/2,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/3,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/4,puertorico,document,memory,B,B,0,0,0
+exams,puertorico/5,puertorico,document,memory,B,B,0,0,0
+exams,puertorico/6,puertorico,document,memory,A,A,0,0,0
+exams,puertorico/7,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/8,puertorico,document,memory,B,A,0,0,0
+exams,puertorico/9,puertorico,document,memory,C,C,0,0,0
+exams,puertorico/10,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/11,puertorico,document,memory,C,B,0,0,0
+exams,puertorico/12,puertorico,document,memory,A,C,0,0,0
+exams,puertorico/13,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/14,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/15,puertorico,document,memory,D,B,0,0,0
+exams,puertorico/16,puertorico,document,memory,C,C,0,0,0
+exams,puertorico/17,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/18,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/19,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/20,puertorico,document,memory,D,C,0,0,0
+exams,puertorico/21,puertorico,document,memory,A,A,0,0,0
+exams,puertorico/22,puertorico,document,memory,B,B,0,0,0
+exams,puertorico/23,puertorico,document,memory,B,B,0,0,0
+exams,puertorico/24,puertorico,document,memory,B,B,0,0,0
+exams,puertorico/25,puertorico,document,memory,D,C,0,0,0
+exams,puertorico/26,puertorico,document,memory,B,B,0,0,0
+exams,puertorico/27,puertorico,document,memory,D,C,0,0,0
+exams,puertorico/28,puertorico,document,memory,B,B,0,0,0
+exams,puertorico/29,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/30,puertorico,document,memory,B,B,0,0,0
+exams,puertorico/31,puertorico,document,memory,C,C,0,0,0
+exams,puertorico/32,puertorico,document,memory,C,C,0,0,0
+exams,puertorico/33,puertorico,document,memory,C,C,0,0,0
+exams,puertorico/34,puertorico,document,memory,B,B,0,0,0
+exams,puertorico/35,puertorico,document,memory,C,C,0,0,0
+exams,puertorico/36,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/37,puertorico,document,memory,C,C,0,0,0
+exams,puertorico/38,puertorico,document,memory,A,A,0,0,0
+exams,puertorico/39,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/40,puertorico,document,memory,D,D,0,0,0
+exams,puertorico/41,puertorico,document,memory,A,A,0,0,0
+exams,spain/1,spain,document,memory,D,D,0,0,0
+exams,spain/2,spain,document,memory,A,A,0,0,0
+exams,spain/3,spain,document,memory,B,B,0,0,0
+exams,spain/4,spain,document,memory,B,B,0,0,0
+exams,spain/5,spain,document,memory,C,C,0,0,0
+exams,spain/6,spain,document,memory,B,B,0,0,0
+exams,spain/7,spain,document,memory,C,B,0,0,0
+exams,spain/8,spain,document,memory,C,D,0,0,0
+exams,spain/9,spain,document,memory,B,B,0,0,0
+exams,spain/10,spain,document,memory,A,A,0,0,0
+exams,spain/11,spain,document,memory,D,D,0,0,0
+exams,spain/12,spain,document,memory,A,A,0,0,0
+exams,spain/13,spain,document,memory,B,B,0,0,0
+exams,spain/14,spain,document,memory,C,C,0,0,0
+exams,spain/15,spain,document,memory,C,C,0,0,0
+exams,spain/16,spain,document,memory,B,B,0,0,0
+exams,spain/17,spain,document,memory,B,B,0,0,0
+exams,spain/18,spain,document,memory,A,A,0,0,0
+exams,spain/19,spain,document,memory,D,D,0,0,0
+exams,spain/20,spain,document,memory,A,A,0,0,0
+exams,spain/21,spain,document,memory,A,A,0,0,0
+exams,spain/22,spain,document,memory,D,D,0,0,0
+exams,spain/23,spain,document,memory,A,A,0,0,0
+exams,spain/24,spain,document,memory,B,B,0,0,0
+exams,spain/25,spain,document,memory,B,A,0,0,0
+exams,spain/26,spain,document,memory,D,D,0,0,0
+exams,spain/27,spain,document,memory,B,B,0,0,0
+exams,spain/28,spain,document,memory,C,C,0,0,0
+exams,spain/29,spain,document,memory,D,D,0,0,0
+exams,spain/30,spain,document,memory,B,B,0,0,0
+exams,spain/31,spain,document,memory,A,B,0,0,0
+exams,spain/32,spain,document,memory,D,D,0,0,0
+exams,spain/33,spain,document,memory,B,B,0,0,0
+exams,spain/34,spain,document,memory,A,A,0,0,0
+exams,spain/35,spain,document,memory,B,B,0,0,0
+exams,spain/36,spain,document,memory,C,C,0,0,0
+exams,spain/37,spain,document,memory,D,D,0,0,0
+exams,spain/38,spain,document,memory,D,D,0,0,0
+exams,spain/39,spain,document,memory,B,B,0,0,0
+exams,spain/40,spain,document,memory,D,A,0,0,0
+exams,spain/41,spain,document,memory,D,D,0,0,0
+exams,spain/42,spain,document,memory,C,C,0,0,0
+exams,spain/43,spain,document,memory,B,B,0,0,0
+exams,spain/44,spain,document,memory,C,C,0,0,0
+exams,spain/45,spain,document,memory,A,A,0,0,0
+exams,spain/46,spain,document,memory,A,A,0,0,0
+exams,spain/47,spain,document,memory,B,C,0,0,0
+exams,spain/48,spain,document,memory,A,B,0,0,0
+exams,spain/49,spain,document,memory,B,B,0,0,0
+exams,spain/50,spain,document,memory,B,B,0,0,0
+exams,spain/51,spain,document,memory,D,A,0,0,0
+exams,spain/52,spain,document,memory,D,C,0,0,0
+exams,spain/53,spain,document,memory,C,C,0,0,0
+exams,spain/54,spain,document,memory,A,A,0,0,0
+exams,spain/55,spain,document,memory,A,A,0,0,0
+exams,spain/56,spain,document,memory,B,B,0,0,0
+exams,spain/57,spain,document,memory,B,B,0,0,0
+exams,spain/58,spain,document,memory,B,B,0,0,0
+exams,spain/59,spain,document,memory,C,B,0,0,0
+exams,spain/60,spain,document,memory,A,A,0,0,0
+exams,spain/61,spain,document,memory,B,B,0,0,0
+exams,spain/62,spain,document,memory,C,C,0,0,0
+exams,spain/63,spain,document,memory,B,B,0,0,0
+exams,spain/64,spain,document,memory,C,C,0,0,0
+exams,spain/65,spain,document,memory,D,D,0,0,0
+exams,spain/66,spain,document,memory,D,C,0,0,0
+exams,spain/67,spain,document,memory,A,A,0,0,0
+exams,spain/68,spain,document,memory,C,B,0,0,0
+exams,spain/69,spain,document,memory,D,D,0,0,0
+exams,spain/70,spain,document,memory,B,B,0,0,0
+exams,spain/71,spain,document,memory,C,C,0,0,0
+exams,spain/72,spain,document,memory,D,D,0,0,0
+exams,spain/73,spain,document,memory,C,B,0,0,0
+exams,spain/74,spain,document,memory,D,B,0,0,0
+exams,spain/75,spain,document,memory,B,B,0,0,0
+exams,spain/76,spain,document,memory,B,B,0,0,0
+exams,spain/77,spain,document,memory,A,A,0,0,0
+exams,spain/78,spain,document,memory,B,B,0,0,0
+exams,spain/79,spain,document,memory,B,B,0,0,0
+exams,spain/80,spain,document,memory,B,B,0,0,0
+exams,spain/81,spain,document,memory,C,C,0,0,0
+exams,spain/82,spain,document,memory,D,D,0,0,0
+exams,spain/83,spain,document,memory,A,A,0,0,0
+exams,spain/84,spain,document,memory,C,C,0,0,0
+exams,spain/85,spain,document,memory,A,A,0,0,0
+exams,spain/86,spain,document,memory,D,B,0,0,0
+exams,spain/87,spain,document,memory,B,A,0,0,0
+exams,spain/88,spain,document,memory,D,A,0,0,0
+exams,spain/89,spain,document,memory,C,C,0,0,0
+exams,spain/90,spain,document,memory,A,A,0,0,0
+exams,spain/91,spain,document,memory,D,D,0,0,0
+exams,spain/92,spain,document,memory,D,D,0,0,0
+exams,spain/93,spain,document,memory,A,A,0,0,0
+exams,spain/94,spain,document,memory,C,C,0,0,0
+exams,spain/95,spain,document,memory,A,A,0,0,0
+exams,spain/96,spain,document,memory,C,B,0,0,0
+exams,spain/97,spain,document,memory,D,D,0,0,0
+exams,spain/98,spain,document,memory,D,D,0,0,0
+exams,spain/99,spain,document,memory,C,C,0,0,0
+exams,spain/100,spain,document,memory,C,C,0,0,0
+exams,spain/101,spain,document,memory,A,A,0,0,0
+exams,spain/102,spain,document,memory,C,C,0,0,0
+exams,spain/103,spain,document,memory,B,B,0,0,0
+exams,spain/104,spain,document,memory,A,A,0,0,0
+exams,spain/105,spain,document,memory,C,C,0,0,0
+exams,spain/106,spain,document,memory,B,B,0,0,0
+exams,spain/107,spain,document,memory,B,B,0,0,0
+exams,spain/108,spain,document,memory,C,C,0,0,0
+exams,spain/109,spain,document,memory,C,C,0,0,0
+exams,spain/110,spain,document,memory,A,A,0,0,0
+exams,spain/111,spain,document,memory,D,D,0,0,0
+exams,spain/112,spain,document,memory,B,C,0,0,0
+exams,spain/113,spain,document,memory,A,A,0,0,0
+exams,spain/114,spain,document,memory,C,C,0,0,0
+exams,spain/115,spain,document,memory,D,D,0,0,0
+exams,spain/116,spain,document,memory,D,D,0,0,0
+exams,spain/117,spain,document,memory,D,D,0,0,0
+exams,spain/118,spain,document,memory,B,B,0,0,0
+exams,spain/119,spain,document,memory,D,D,0,0,0
 us-states,housing_0412f41f,Puerto Rico,document,law,yes,yes,1,1,1
 us-states,housing_08393984,Vermont,document,law,yes,yes,1,1,1
 us-states,housing_0a96ae66,Missouri,document,law,yes,yes,1,1,1
@@ -2160,142 +2737,695 @@ us-states,housing_f607370d,Wisconsin,document,law,yes,yes,1,1,1
 us-states,housing_f77b2c38,Oklahoma,document,law,yes,yes,1,1,1
 us-states,housing_fe5be93f,Nevada,document,law,yes,no,1,1,1
 us-states,housing_fff2098f,Nevada,document,law,no,no,1,1,1
+us-states,housing_006e7935,Alaska,document,law,no,no,1,1,0
 us-states,housing_00a112c7,Arkansas,document,law,yes,yes,1,1,0
+us-states,housing_00dea97e,Kansas,document,law,no,no,1,1,0
+us-states,housing_01961af1,South Dakota,document,law,no,no,1,1,0
+us-states,housing_01d833a9,Tennessee,document,law,yes,no,1,1,0
+us-states,housing_020c41ba,West Virginia,document,law,no,no,1,1,0
+us-states,housing_025837e0,Florida,document,law,no,no,1,1,0
+us-states,housing_02640b66,Massachusetts,document,law,no,no,0,0,0
+us-states,housing_02a6fc28,South Dakota,document,law,no,no,1,1,0
+us-states,housing_02f58459,Arkansas,document,law,no,no,1,1,0
+us-states,housing_03012fb3,Arkansas,document,law,yes,yes,1,1,0
+us-states,housing_0319e4bb,California,document,law,no,no,1,1,0
+us-states,housing_033b2aff,Alabama,document,law,no,no,1,1,0
+us-states,housing_0392a3ba,South Dakota,document,law,no,yes,1,0,0
 us-states,housing_041268cf,Oregon,document,law,yes,yes,1,1,0
 us-states,housing_04396640,Maryland,document,law,no,yes,1,0,0
+us-states,housing_0439b734,New Mexico,document,law,yes,yes,1,1,0
+us-states,housing_047d6435,Virginia,document,law,no,no,1,1,0
+us-states,housing_04d7a972,New Hampshire,document,law,yes,yes,1,1,0
+us-states,housing_07b6c001,Michigan,document,law,no,no,1,1,0
+us-states,housing_084da246,Indiana,document,law,no,no,1,0,0
+us-states,housing_08c48937,Alaska,document,law,no,no,1,1,0
+us-states,housing_08f01605,Tennessee,document,law,no,no,1,1,0
+us-states,housing_093be8d1,Wyoming,document,law,yes,yes,1,0,0
+us-states,housing_09717da5,Illinois,document,law,no,no,1,1,0
 us-states,housing_09cd755d,Illinois,document,law,yes,yes,1,1,0
+us-states,housing_0a21de18,Mississippi,document,law,no,no,1,1,0
+us-states,housing_0ab9d50b,Arkansas,document,law,yes,yes,1,1,0
+us-states,housing_0ad8a117,Nebraska,document,law,yes,yes,1,1,0
+us-states,housing_0b6bc70d,Virginia,document,law,no,no,1,1,0
+us-states,housing_0ba19aed,Colorado,document,law,no,no,1,1,0
+us-states,housing_0bb2c185,Rhode Island,document,law,no,no,1,1,0
+us-states,housing_0c2a9483,Iowa,document,law,yes,yes,1,0,0
+us-states,housing_0c45b95f,Kansas,document,law,no,no,1,1,0
 us-states,housing_0c719c59,Washington,document,law,no,no,1,1,0
+us-states,housing_0ee66679,Wisconsin,document,law,yes,yes,1,1,0
+us-states,housing_0f25d2d5,Illinois,document,law,no,no,1,1,0
+us-states,housing_0f322296,Illinois,document,law,no,no,1,1,0
+us-states,housing_103012e0,Tennessee,document,law,no,no,1,1,0
 us-states,housing_10599cda,Kansas,document,law,no,no,1,1,0
+us-states,housing_113a23d9,Rhode Island,document,law,yes,yes,1,1,0
+us-states,housing_1184a83b,Wisconsin,document,law,yes,yes,1,1,0
+us-states,housing_1196b5dc,Michigan,document,law,no,no,1,1,0
+us-states,housing_11eb4e8c,Wyoming,document,law,no,no,1,1,0
+us-states,housing_12381ee6,Oregon,document,law,yes,yes,1,1,0
+us-states,housing_124260e6,Arkansas,document,law,no,no,1,1,0
+us-states,housing_132882c6,Florida,document,law,yes,yes,1,1,0
+us-states,housing_1353b93d,Maryland,document,law,no,yes,1,0,0
+us-states,housing_14437c8a,New York,document,law,no,yes,1,0,0
+us-states,housing_14839bbf,Florida,document,law,no,no,1,1,0
+us-states,housing_1523c47e,West Virginia,document,law,yes,yes,1,1,0
+us-states,housing_15864156,Connecticut,document,law,yes,yes,1,1,0
+us-states,housing_15bc50d9,Vermont,document,law,no,no,1,1,0
 us-states,housing_15de5c45,Arkansas,document,law,no,no,1,1,0
 us-states,housing_16d51db8,New York,document,law,no,no,1,0,0
+us-states,housing_16e3eabf,Alabama,document,law,yes,yes,1,1,0
+us-states,housing_1702becc,Wyoming,document,law,no,no,1,1,0
+us-states,housing_170c829b,California,document,law,no,no,1,1,0
+us-states,housing_1732c45a,Colorado,document,law,no,no,1,1,0
 us-states,housing_17768d74,West Virginia,document,law,no,no,1,1,0
+us-states,housing_180db1b1,Ohio,document,law,no,no,1,1,0
+us-states,housing_1829a055,Rhode Island,document,law,no,no,1,1,0
+us-states,housing_189542f4,Arkansas,document,law,no,no,1,1,0
 us-states,housing_1897b42e,West Virginia,document,law,no,no,1,1,0
+us-states,housing_18a99914,Iowa,document,law,yes,yes,1,1,0
+us-states,housing_19392a2a,Puerto Rico,document,law,no,yes,1,0,0
+us-states,housing_1a900917,Alabama,document,law,yes,yes,1,1,0
+us-states,housing_1ad2e7a5,Nebraska,document,law,yes,yes,1,1,0
+us-states,housing_1ade094a,Iowa,document,law,no,no,1,1,0
+us-states,housing_1ae22b65,Delaware,document,law,no,no,1,1,0
 us-states,housing_1bf911e3,Virginia,document,law,no,no,1,1,0
+us-states,housing_1c25a852,South Carolina,document,law,yes,no,1,1,0
 us-states,housing_1c87239d,Maine,document,law,no,yes,1,0,0
+us-states,housing_1cb0684e,District of Columbia,document,law,yes,yes,1,1,0
+us-states,housing_1cc65202,Iowa,document,law,yes,yes,1,1,0
+us-states,housing_1d22a0ec,Puerto Rico,document,law,no,no,1,1,0
+us-states,housing_1d3a5247,Oklahoma,document,law,yes,yes,1,1,0
+us-states,housing_1e78b285,Indiana,document,law,yes,yes,1,0,0
+us-states,housing_1f352755,South Dakota,document,law,no,no,1,1,0
 us-states,housing_1f4a1459,District of Columbia,document,law,no,no,1,1,0
+us-states,housing_1ff7bfae,Alaska,document,law,no,no,1,1,0
 us-states,housing_205319a3,Michigan,document,law,yes,yes,1,0,0
+us-states,housing_2057096a,Arkansas,document,law,no,no,1,1,0
 us-states,housing_2060c477,Vermont,document,law,no,no,1,1,0
+us-states,housing_21732b07,District of Columbia,document,law,no,no,1,1,0
+us-states,housing_229b1bc8,North Carolina,document,law,yes,yes,1,1,0
+us-states,housing_22c0ec7b,Wisconsin,document,law,yes,yes,1,1,0
+us-states,housing_22c3e18b,Florida,document,law,no,no,1,1,0
 us-states,housing_230d95ff,Washington,document,law,yes,yes,1,1,0
+us-states,housing_237b54fe,Delaware,document,law,no,no,1,0,0
 us-states,housing_2381ef42,South Carolina,document,law,no,no,1,1,0
+us-states,housing_23eead2d,Wisconsin,document,law,yes,yes,1,1,0
+us-states,housing_24acd52c,Oklahoma,document,law,no,no,1,1,0
+us-states,housing_250b7a2b,New Jersey,document,law,yes,yes,1,1,0
+us-states,housing_25853a8f,Montana,document,law,no,no,1,1,0
+us-states,housing_26150926,Ohio,document,law,yes,yes,1,1,0
+us-states,housing_26d6f4a4,North Carolina,document,law,no,no,1,1,0
 us-states,housing_2738c0bd,Alabama,document,law,no,no,1,1,0
+us-states,housing_2777ccc2,New Hampshire,document,law,yes,yes,1,1,0
+us-states,housing_27ee47ef,Alaska,document,law,yes,yes,1,1,0
+us-states,housing_2841b900,Kansas,document,law,yes,yes,1,1,0
+us-states,housing_28692092,Florida,document,law,no,no,1,1,0
+us-states,housing_28728668,Massachusetts,document,law,no,no,1,0,0
+us-states,housing_28d07141,Maryland,document,law,no,no,1,0,0
 us-states,housing_299dfce3,Maine,document,law,yes,yes,1,1,0
+us-states,housing_29a7006a,Missouri,document,law,no,no,1,1,0
+us-states,housing_29f6c65c,District of Columbia,document,law,yes,yes,1,1,0
 us-states,housing_2a789689,North Carolina,document,law,no,no,1,1,0
+us-states,housing_2ab66765,Georgia,document,law,no,no,1,1,0
+us-states,housing_2b13547a,Colorado,document,law,yes,yes,1,1,0
+us-states,housing_2b253025,South Carolina,document,law,yes,yes,1,1,0
 us-states,housing_2beb60af,Massachusetts,document,law,no,no,1,0,0
+us-states,housing_2c9d4122,Hawaii,document,law,no,no,1,1,0
+us-states,housing_2d6ec183,Georgia,document,law,no,no,1,1,0
+us-states,housing_2d983c4c,South Dakota,document,law,no,no,1,1,0
+us-states,housing_2dd32b6f,Hawaii,document,law,no,no,1,1,0
+us-states,housing_2de088a9,Arkansas,document,law,no,no,1,1,0
 us-states,housing_2e54f74b,Illinois,document,law,no,no,1,1,0
+us-states,housing_2f185417,Nebraska,document,law,no,no,1,1,0
+us-states,housing_2f1ef9d6,Ohio,document,law,yes,yes,1,1,0
+us-states,housing_2f505822,New Jersey,document,law,yes,yes,1,1,0
+us-states,housing_2ff84f86,Tennessee,document,law,no,no,1,1,0
+us-states,housing_301653e2,New York,document,law,no,yes,1,0,0
+us-states,housing_309d121f,Indiana,document,law,no,no,1,1,0
+us-states,housing_30a38428,Alabama,document,law,no,no,1,1,0
+us-states,housing_31455818,Missouri,document,law,no,no,1,1,0
 us-states,housing_315e0f69,Michigan,document,law,yes,yes,1,1,0
 us-states,housing_327a43f0,Rhode Island,document,law,yes,yes,1,1,0
+us-states,housing_3400d4da,Wisconsin,document,law,no,no,1,1,0
 us-states,housing_340586d6,New Mexico,document,law,no,no,1,1,0
+us-states,housing_34076310,Hawaii,document,law,no,no,1,1,0
+us-states,housing_344c21b6,Idaho,document,law,yes,yes,1,1,0
+us-states,housing_34d78c08,Massachusetts,document,law,no,yes,1,0,0
 us-states,housing_34de5acc,Oklahoma,document,law,yes,yes,1,1,0
 us-states,housing_3519f523,Texas,document,law,yes,yes,1,1,0
+us-states,housing_353905a7,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_3631f981,Missouri,document,law,no,no,1,1,0
 us-states,housing_368d77de,Iowa,document,law,yes,yes,1,1,0
+us-states,housing_3736933a,New Hampshire,document,law,no,no,1,1,0
+us-states,housing_37b94fea,Tennessee,document,law,no,no,1,1,0
+us-states,housing_37c4a4cf,Montana,document,law,no,no,1,1,0
+us-states,housing_38990c8a,Indiana,document,law,no,no,1,0,0
+us-states,housing_3968a109,Hawaii,document,law,no,no,1,1,0
+us-states,housing_39a5e422,Florida,document,law,no,no,1,1,0
+us-states,housing_3a3a8cb5,Tennessee,document,law,no,no,1,1,0
+us-states,housing_3aaeacd5,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_3ad8db96,Connecticut,document,law,no,no,1,1,0
+us-states,housing_3b1aadd4,New York,document,law,no,no,1,0,0
+us-states,housing_3c4a0190,District of Columbia,document,law,no,no,1,1,0
+us-states,housing_3d3a8dbb,Georgia,document,law,no,no,1,1,0
+us-states,housing_3e1b3b28,Illinois,document,law,no,no,1,1,0
+us-states,housing_3e344d39,South Carolina,document,law,yes,yes,1,1,0
+us-states,housing_3e4429e4,South Dakota,document,law,no,no,1,1,0
+us-states,housing_3f68cf37,Washington,document,law,no,no,1,1,0
+us-states,housing_3f76c7da,Massachusetts,document,law,no,yes,1,0,0
 us-states,housing_3fa55063,Virginia,document,law,no,no,1,1,0
+us-states,housing_3fbf60c2,Virginia,document,law,no,no,1,1,0
+us-states,housing_403a1d0b,Tennessee,document,law,yes,yes,1,1,0
+us-states,housing_41bf478f,New Jersey,document,law,yes,yes,1,1,0
+us-states,housing_41d6fbf0,Vermont,document,law,no,no,1,1,0
+us-states,housing_42394452,Mississippi,document,law,yes,yes,1,1,0
+us-states,housing_424f7837,Tennessee,document,law,no,no,1,1,0
+us-states,housing_44a83205,Kansas,document,law,no,no,1,1,0
+us-states,housing_44b15cab,Tennessee,document,law,no,no,1,1,0
+us-states,housing_44ce7e6c,South Dakota,document,law,no,no,1,1,0
+us-states,housing_460932b3,Kansas,document,law,yes,yes,1,1,0
+us-states,housing_4609f8c5,South Carolina,document,law,yes,yes,1,1,0
+us-states,housing_4671131c,Idaho,document,law,no,no,1,1,0
 us-states,housing_46f7acba,Nebraska,document,law,no,no,1,1,0
+us-states,housing_47ddcc39,Rhode Island,document,law,yes,yes,1,1,0
+us-states,housing_484c7c7b,Mississippi,document,law,yes,yes,1,1,0
 us-states,housing_48844e94,Idaho,document,law,no,no,1,1,0
+us-states,housing_48cfb030,Oklahoma,document,law,no,no,1,1,0
 us-states,housing_494c8ea8,North Carolina,document,law,yes,yes,1,1,0
 us-states,housing_494ca3a0,Maryland,document,law,no,yes,1,0,0
 us-states,housing_499d862b,Florida,document,law,no,no,1,1,0
+us-states,housing_49d00c1d,Vermont,document,law,no,no,1,1,0
+us-states,housing_4a4f42b7,Massachusetts,document,law,no,no,1,1,0
+us-states,housing_4a4f793a,Colorado,document,law,no,no,1,1,0
+us-states,housing_4aa59c3e,New Hampshire,document,law,no,no,1,1,0
+us-states,housing_4b32f590,Puerto Rico,document,law,no,no,1,1,0
+us-states,housing_4c3bdbdc,New Jersey,document,law,no,no,1,1,0
+us-states,housing_4c47832b,Maine,document,law,no,yes,1,0,0
+us-states,housing_4cce4e73,Montana,document,law,yes,yes,1,1,0
+us-states,housing_4d502b71,Florida,document,law,yes,yes,1,1,0
+us-states,housing_4d7161cf,Massachusetts,document,law,no,no,1,0,0
+us-states,housing_4d74014e,Montana,document,law,yes,yes,1,1,0
 us-states,housing_4df262bd,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_4e0b84b1,California,document,law,no,no,1,1,0
+us-states,housing_4e587b58,Georgia,document,law,yes,yes,1,1,0
+us-states,housing_4ea51aa1,Ohio,document,law,no,no,1,1,0
+us-states,housing_4f0e2213,New Hampshire,document,law,yes,yes,1,1,0
+us-states,housing_4f326ec1,Tennessee,document,law,yes,yes,1,1,0
+us-states,housing_4fcb2e37,Delaware,document,law,no,no,0,0,0
+us-states,housing_506ca30f,Alaska,document,law,no,no,1,1,0
+us-states,housing_5104e256,Alaska,document,law,yes,yes,1,1,0
+us-states,housing_51051ae8,Oregon,document,law,no,yes,1,0,0
 us-states,housing_524c70e4,South Carolina,document,law,no,no,1,1,0
+us-states,housing_52a875c3,Kansas,document,law,no,no,1,1,0
+us-states,housing_52ee3c2d,Tennessee,document,law,yes,yes,1,1,0
 us-states,housing_5333319b,Alaska,document,law,yes,yes,1,1,0
 us-states,housing_54e9cfac,District of Columbia,document,law,no,no,1,1,0
 us-states,housing_551a7ee8,Colorado,document,law,no,no,1,1,0
+us-states,housing_55c93ae4,West Virginia,document,law,yes,yes,1,1,0
 us-states,housing_561a2501,Alabama,document,law,no,no,1,1,0
+us-states,housing_5667453d,Maryland,document,law,no,no,1,1,0
+us-states,housing_577b776d,Maryland,document,law,no,yes,1,0,0
+us-states,housing_578b52f1,Georgia,document,law,no,no,1,1,0
+us-states,housing_57a53f5f,Connecticut,document,law,no,no,1,1,0
+us-states,housing_58913957,New Jersey,document,law,no,no,1,1,0
+us-states,housing_5893dd9e,Georgia,document,law,yes,yes,1,1,0
+us-states,housing_589b1c4b,Mississippi,document,law,yes,yes,1,1,0
+us-states,housing_5917ad06,Vermont,document,law,no,no,1,1,0
+us-states,housing_5953338a,North Carolina,document,law,no,no,1,1,0
+us-states,housing_597157b2,Iowa,document,law,yes,yes,1,1,0
+us-states,housing_5a74fcfd,New Jersey,document,law,yes,yes,1,1,0
+us-states,housing_5ad0b38e,Delaware,document,law,yes,yes,1,1,0
+us-states,housing_5ae90e19,New Jersey,document,law,yes,yes,1,1,0
+us-states,housing_5b0451e7,Virginia,document,law,no,no,1,1,0
+us-states,housing_5b9cd4c5,Florida,document,law,no,no,1,1,0
 us-states,housing_5bbb1b55,New Mexico,document,law,no,no,1,1,0
+us-states,housing_5c48658e,Colorado,document,law,no,no,1,1,0
+us-states,housing_5c53b831,Idaho,document,law,no,no,1,1,0
 us-states,housing_5c850a91,Oklahoma,document,law,yes,yes,1,1,0
 us-states,housing_5c9912c7,Maine,document,law,yes,yes,1,1,0
 us-states,housing_5ca8effa,Delaware,document,law,yes,yes,1,1,0
+us-states,housing_5d0c4a55,Mississippi,document,law,no,no,1,1,0
+us-states,housing_5d399d66,Missouri,document,law,yes,yes,1,1,0
+us-states,housing_5dc778d4,South Carolina,document,law,yes,yes,1,1,0
+us-states,housing_5de5c445,South Dakota,document,law,no,no,1,1,0
+us-states,housing_5e0cc17d,West Virginia,document,law,no,no,1,1,0
 us-states,housing_5e536be4,Alaska,document,law,yes,yes,1,1,0
+us-states,housing_5e5fa12e,Oregon,document,law,no,no,1,1,0
+us-states,housing_5e9f0801,Illinois,document,law,yes,yes,1,1,0
+us-states,housing_5f34a98f,Washington,document,law,no,no,1,1,0
+us-states,housing_5f39019a,Massachusetts,document,law,no,yes,1,0,0
+us-states,housing_5f476e40,Ohio,document,law,yes,yes,1,0,0
+us-states,housing_5f8914e1,District of Columbia,document,law,no,no,1,1,0
+us-states,housing_5fb97644,Indiana,document,law,no,no,1,1,0
+us-states,housing_60092a0e,Nebraska,document,law,yes,yes,1,1,0
 us-states,housing_606c4e4b,Kansas,document,law,yes,yes,1,1,0
 us-states,housing_612a6cc0,Washington,document,law,no,no,1,1,0
+us-states,housing_6143f13a,Rhode Island,document,law,no,no,1,1,0
+us-states,housing_61b62f86,Hawaii,document,law,no,no,1,1,0
+us-states,housing_6213fe4e,Maryland,document,law,no,no,1,0,0
+us-states,housing_6261c571,Iowa,document,law,yes,yes,1,1,0
+us-states,housing_62749d6f,Hawaii,document,law,no,yes,1,0,0
+us-states,housing_628a71ba,Virginia,document,law,no,no,1,1,0
+us-states,housing_62a269f7,North Carolina,document,law,yes,yes,1,1,0
+us-states,housing_62d40e27,Utah,document,law,no,no,1,1,0
+us-states,housing_63a3a714,New York,document,law,no,yes,1,0,0
+us-states,housing_64be73eb,Puerto Rico,document,law,no,no,1,1,0
 us-states,housing_64ff07d0,Nevada,document,law,yes,yes,1,1,0
+us-states,housing_65f4c30c,District of Columbia,document,law,yes,yes,1,1,0
+us-states,housing_6707d6ad,Vermont,document,law,no,no,1,1,0
 us-states,housing_67268baa,Maine,document,law,no,no,1,0,0
 us-states,housing_673da794,Arizona,document,law,no,no,1,1,0
+us-states,housing_6774ae51,Missouri,document,law,no,no,1,1,0
+us-states,housing_677c69f2,Arkansas,document,law,no,no,1,1,0
+us-states,housing_6797a578,New Mexico,document,law,yes,yes,1,1,0
+us-states,housing_68311e56,Oklahoma,document,law,no,yes,1,0,0
+us-states,housing_68b807fc,Arkansas,document,law,yes,no,1,1,0
 us-states,housing_68cb8b03,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_68f8c46f,Puerto Rico,document,law,no,no,1,1,0
+us-states,housing_691dd785,Florida,document,law,yes,yes,1,1,0
+us-states,housing_6a06ff32,Florida,document,law,yes,yes,1,1,0
+us-states,housing_6b0e0d01,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_6b7ce883,New Hampshire,document,law,no,no,1,1,0
+us-states,housing_6bd7785e,Oklahoma,document,law,no,no,1,1,0
+us-states,housing_6bf3a85b,New Hampshire,document,law,no,no,1,1,0
 us-states,housing_6c295cd6,Georgia,document,law,no,no,1,0,0
 us-states,housing_6c88107a,Texas,document,law,no,no,1,1,0
+us-states,housing_6cbad76f,North Carolina,document,law,no,no,1,1,0
+us-states,housing_6cd98cfc,District of Columbia,document,law,no,no,1,1,0
+us-states,housing_6dbb13c5,Iowa,document,law,yes,yes,1,1,0
+us-states,housing_6e4321b5,West Virginia,document,law,no,no,1,1,0
+us-states,housing_6e9dc4ef,Iowa,document,law,no,no,1,1,0
+us-states,housing_6eba6a59,Delaware,document,law,no,no,1,1,0
+us-states,housing_6ec27715,Utah,document,law,yes,yes,1,1,0
+us-states,housing_6ecefe25,California,document,law,yes,yes,1,1,0
 us-states,housing_6eec2c7a,Florida,document,law,yes,yes,1,1,0
+us-states,housing_6f33f9fa,South Dakota,document,law,no,no,1,1,0
 us-states,housing_6f497a1e,Texas,document,law,no,no,1,1,0
+us-states,housing_6f77a2a0,Alaska,document,law,no,no,1,1,0
+us-states,housing_6f9fbc4f,Maryland,document,law,no,yes,1,0,0
+us-states,housing_6fc7c85a,Alabama,document,law,no,no,1,1,0
+us-states,housing_706c830c,Missouri,document,law,no,no,1,1,0
+us-states,housing_70b6b225,Arkansas,document,law,yes,yes,1,1,0
 us-states,housing_712a0953,Nebraska,document,law,no,no,1,1,0
+us-states,housing_71960209,Alabama,document,law,yes,yes,1,1,0
+us-states,housing_7209aeec,South Carolina,document,law,no,no,1,1,0
+us-states,housing_729aa705,South Dakota,document,law,no,yes,1,0,0
+us-states,housing_72c9cbb5,Virginia,document,law,no,no,1,1,0
 us-states,housing_73008e90,New Jersey,document,law,no,no,1,1,0
 us-states,housing_734b0477,Alabama,document,law,no,no,1,1,0
+us-states,housing_73990bb9,South Dakota,document,law,no,no,1,1,0
+us-states,housing_739de9b9,North Carolina,document,law,no,no,1,1,0
 us-states,housing_74baa5c9,Connecticut,document,law,yes,yes,1,1,0
+us-states,housing_750f5f1d,Rhode Island,document,law,no,no,1,0,0
+us-states,housing_75171554,South Dakota,document,law,no,no,1,1,0
+us-states,housing_7657ddf8,Maryland,document,law,no,yes,1,0,0
 us-states,housing_768eb0c4,Colorado,document,law,no,no,1,1,0
 us-states,housing_76e667b3,Kansas,document,law,no,no,1,1,0
+us-states,housing_76eb8cfd,District of Columbia,document,law,no,no,1,1,0
+us-states,housing_77562c97,Oregon,document,law,yes,yes,1,1,0
+us-states,housing_77e595db,Hawaii,document,law,yes,yes,1,1,0
+us-states,housing_78235464,Illinois,document,law,yes,yes,1,1,0
 us-states,housing_78b2cb82,North Carolina,document,law,no,no,1,1,0
+us-states,housing_78c02aa9,Virginia,document,law,no,no,1,1,0
 us-states,housing_7968fcab,Oklahoma,document,law,no,no,1,1,0
 us-states,housing_79c6a85c,Virginia,document,law,no,no,1,1,0
+us-states,housing_79e05935,Georgia,document,law,yes,yes,1,1,0
 us-states,housing_7a6de713,California,document,law,no,yes,1,0,0
+us-states,housing_7a96fbe6,West Virginia,document,law,no,no,1,1,0
+us-states,housing_7b75e05c,New York,document,law,no,no,1,1,0
+us-states,housing_7ba374d6,Hawaii,document,law,no,no,1,1,0
+us-states,housing_7bde06d5,Maryland,document,law,no,no,1,0,0
+us-states,housing_7bf8a44e,Delaware,document,law,no,yes,1,1,0
+us-states,housing_7c1528e2,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_7c3de1ea,Maine,document,law,no,no,1,0,0
+us-states,housing_7cbccbe3,Washington,document,law,no,no,1,1,0
+us-states,housing_7da500bc,Kansas,document,law,yes,yes,1,1,0
+us-states,housing_7e994f21,Alabama,document,law,no,no,1,1,0
+us-states,housing_7ea64d56,Mississippi,document,law,no,no,1,1,0
+us-states,housing_7eba904e,Michigan,document,law,no,no,1,1,0
+us-states,housing_7ec87d1b,Kansas,document,law,no,no,1,1,0
+us-states,housing_7ed4d7a1,Arkansas,document,law,no,no,1,1,0
+us-states,housing_7eee1024,Delaware,document,law,yes,yes,1,1,0
+us-states,housing_7eef6f42,New Mexico,document,law,yes,yes,1,1,0
+us-states,housing_7f061793,Maryland,document,law,no,no,1,0,0
 us-states,housing_807bbde7,Wyoming,document,law,no,no,1,1,0
+us-states,housing_80888bb5,Missouri,document,law,no,no,1,1,0
+us-states,housing_80e73c89,Vermont,document,law,yes,yes,1,1,0
 us-states,housing_8111ace5,Maine,document,law,no,no,1,0,0
 us-states,housing_8125a4a1,Missouri,document,law,yes,yes,1,1,0
+us-states,housing_81304f26,Alabama,document,law,yes,yes,1,0,0
+us-states,housing_818b262d,Missouri,document,law,no,no,0,0,0
+us-states,housing_81d543a0,Texas,document,law,no,yes,1,0,0
+us-states,housing_82676c1c,Indiana,document,law,yes,yes,1,1,0
+us-states,housing_8335c505,South Carolina,document,law,yes,yes,1,1,0
+us-states,housing_835060f7,New Hampshire,document,law,yes,yes,1,1,0
+us-states,housing_8359690b,Rhode Island,document,law,yes,yes,1,1,0
+us-states,housing_8360874c,Texas,document,law,no,no,1,1,0
+us-states,housing_839ca84d,Virginia,document,law,no,yes,1,0,0
+us-states,housing_840f5839,Virginia,document,law,no,no,1,1,0
+us-states,housing_842c9766,Delaware,document,law,yes,yes,1,1,0
+us-states,housing_84c4d388,Georgia,document,law,no,no,1,1,0
 us-states,housing_84ef148c,Tennessee,document,law,no,no,1,1,0
 us-states,housing_8522ac3e,Rhode Island,document,law,yes,yes,1,1,0
+us-states,housing_855392db,New Mexico,document,law,no,no,1,1,0
+us-states,housing_8568867e,Georgia,document,law,yes,yes,1,1,0
+us-states,housing_863221d1,Alabama,document,law,yes,yes,1,1,0
+us-states,housing_86e2bfc0,Nebraska,document,law,no,no,1,1,0
+us-states,housing_86f911ce,California,document,law,yes,yes,1,1,0
+us-states,housing_871ddba3,Wyoming,document,law,no,no,1,1,0
+us-states,housing_875e7b20,Vermont,document,law,no,no,1,1,0
+us-states,housing_876de043,Hawaii,document,law,yes,yes,1,1,0
+us-states,housing_87c86a1b,Oregon,document,law,yes,yes,1,1,0
+us-states,housing_884cb20f,Georgia,document,law,no,no,1,1,0
+us-states,housing_885ba00f,Nebraska,document,law,yes,yes,1,1,0
+us-states,housing_888b6d20,Alabama,document,law,no,no,1,1,0
+us-states,housing_88b34a4b,District of Columbia,document,law,no,no,1,1,0
 us-states,housing_88fcf13b,South Dakota,document,law,no,no,1,0,0
+us-states,housing_897b23b6,California,document,law,no,no,1,1,0
+us-states,housing_897ee14e,South Dakota,document,law,no,no,1,1,0
+us-states,housing_89ba38ca,Nevada,document,law,yes,yes,1,1,0
+us-states,housing_89d91ff0,Colorado,document,law,no,no,1,1,0
 us-states,housing_89db7fde,California,document,law,yes,yes,1,1,0
+us-states,housing_8a1498f7,North Carolina,document,law,no,no,1,1,0
+us-states,housing_8a5d3df8,North Carolina,document,law,no,no,1,1,0
+us-states,housing_8ae31efd,Texas,document,law,yes,yes,1,0,0
+us-states,housing_8b692a43,California,document,law,yes,yes,1,1,0
+us-states,housing_8be5ad3a,New Jersey,document,law,no,no,1,1,0
+us-states,housing_8bf534c7,Maryland,document,law,no,yes,1,0,0
 us-states,housing_8c3aeef1,New Hampshire,document,law,no,no,1,1,0
+us-states,housing_8cdab189,Oklahoma,document,law,no,no,1,1,0
+us-states,housing_8d2ef390,Nevada,document,law,no,no,1,1,0
+us-states,housing_8d6dad44,Iowa,document,law,yes,yes,1,1,0
+us-states,housing_8d85ef33,Montana,document,law,no,no,1,1,0
+us-states,housing_8dc35240,New Jersey,document,law,no,no,1,1,0
 us-states,housing_8de5ee57,West Virginia,document,law,yes,yes,1,1,0
+us-states,housing_8e322f28,Hawaii,document,law,yes,yes,1,1,0
+us-states,housing_8e7a868e,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_8e853339,Washington,document,law,no,no,1,1,0
+us-states,housing_8ea3c4e8,Maryland,document,law,no,no,1,0,0
+us-states,housing_8f2365db,Nevada,document,law,no,no,1,1,0
+us-states,housing_913ce5da,Mississippi,document,law,no,no,1,1,0
+us-states,housing_927024a5,Nebraska,document,law,no,no,1,1,0
+us-states,housing_948a230b,Wisconsin,document,law,yes,yes,1,1,0
+us-states,housing_94d17988,Wisconsin,document,law,no,yes,1,1,0
+us-states,housing_9601aa43,Colorado,document,law,yes,yes,1,1,0
 us-states,housing_963a5813,Utah,document,law,no,no,1,1,0
 us-states,housing_963c8cb8,Arkansas,document,law,yes,yes,1,1,0
+us-states,housing_9668b3f9,Delaware,document,law,yes,yes,1,1,0
+us-states,housing_96ba8df8,Wyoming,document,law,no,no,1,1,0
+us-states,housing_97424663,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_97646702,South Dakota,document,law,yes,yes,1,1,0
+us-states,housing_97974720,New Mexico,document,law,no,no,1,1,0
 us-states,housing_97ff979a,Connecticut,document,law,yes,yes,1,1,0
+us-states,housing_983b9a1f,Colorado,document,law,yes,yes,1,1,0
+us-states,housing_9965e9fe,Puerto Rico,document,law,no,no,1,0,0
+us-states,housing_99dd21b3,Alabama,document,law,no,no,1,1,0
+us-states,housing_9a366c28,Delaware,document,law,no,no,1,1,0
+us-states,housing_9a70c531,Missouri,document,law,no,no,1,1,0
+us-states,housing_9a877396,New Jersey,document,law,no,no,1,1,0
+us-states,housing_9b192fea,South Dakota,document,law,no,no,1,1,0
+us-states,housing_9b5ad63d,Missouri,document,law,no,no,1,1,0
+us-states,housing_9c257aef,Oregon,document,law,yes,yes,1,1,0
+us-states,housing_9c8a0d60,Texas,document,law,no,no,1,0,0
+us-states,housing_9ce3e278,New Hampshire,document,law,no,no,1,1,0
+us-states,housing_9eb92385,North Carolina,document,law,no,no,1,1,0
+us-states,housing_9ebbc3ce,Puerto Rico,document,law,no,no,1,1,0
+us-states,housing_9f99e15e,Wyoming,document,law,no,no,1,1,0
 us-states,housing_a03ada16,Hawaii,document,law,yes,yes,1,0,0
+us-states,housing_a0565e1f,Oregon,document,law,no,no,1,1,0
 us-states,housing_a08442b2,Puerto Rico,document,law,no,yes,1,0,0
+us-states,housing_a0950bd8,Indiana,document,law,no,no,1,1,0
+us-states,housing_a0f3b419,North Carolina,document,law,yes,yes,1,1,0
 us-states,housing_a140df2a,Tennessee,document,law,no,no,1,1,0
+us-states,housing_a237dc66,New Mexico,document,law,yes,yes,1,1,0
+us-states,housing_a2447c77,Maryland,document,law,no,yes,1,0,0
 us-states,housing_a244fcf2,Ohio,document,law,yes,yes,1,1,0
+us-states,housing_a26f5fc6,Nevada,document,law,yes,yes,1,1,0
+us-states,housing_a2f542b2,Montana,document,law,no,no,1,1,0
+us-states,housing_a32b7a04,Rhode Island,document,law,no,no,1,1,0
+us-states,housing_a35ef622,South Dakota,document,law,no,no,1,1,0
+us-states,housing_a36ed8ad,Oklahoma,document,law,yes,yes,1,1,0
+us-states,housing_a457601a,Illinois,document,law,no,no,1,1,0
+us-states,housing_a4cf41b8,Ohio,document,law,no,no,1,1,0
+us-states,housing_a58d34b1,Indiana,document,law,no,no,1,1,0
+us-states,housing_a5a4e317,Massachusetts,document,law,no,yes,1,0,0
+us-states,housing_a5e882a5,Ohio,document,law,no,no,1,1,0
+us-states,housing_a629cc1b,Colorado,document,law,no,no,1,1,0
+us-states,housing_a64012f4,Nebraska,document,law,no,no,1,1,0
+us-states,housing_a6869bff,Washington,document,law,yes,yes,1,1,0
+us-states,housing_a6abb395,Texas,document,law,yes,yes,1,0,0
+us-states,housing_a78dd5eb,Kansas,document,law,yes,yes,1,1,0
+us-states,housing_a7fbcfd4,West Virginia,document,law,no,no,1,1,0
+us-states,housing_a94490d9,Georgia,document,law,yes,no,1,1,0
+us-states,housing_a9725ac2,New Hampshire,document,law,no,no,1,1,0
+us-states,housing_a9cee99c,Maryland,document,law,no,yes,1,0,0
 us-states,housing_aa1d5039,Nebraska,document,law,no,no,1,1,0
+us-states,housing_aa8f9843,Hawaii,document,law,yes,yes,1,1,0
+us-states,housing_ac127d15,Florida,document,law,no,no,1,1,0
 us-states,housing_ac67a20c,California,document,law,no,no,0,0,0
 us-states,housing_ac7507cb,Tennessee,document,law,yes,yes,1,1,0
+us-states,housing_ad99672d,Georgia,document,law,no,no,1,1,0
+us-states,housing_ae48d60e,New Mexico,document,law,no,no,1,1,0
+us-states,housing_ae616f7d,Arkansas,document,law,no,no,1,1,0
+us-states,housing_ae8a4c96,Oregon,document,law,no,no,1,1,0
+us-states,housing_af1d3f64,Indiana,document,law,no,no,1,1,0
+us-states,housing_af42982d,Connecticut,document,law,yes,yes,1,0,0
+us-states,housing_af88d87c,Washington,document,law,no,no,1,1,0
 us-states,housing_af979ce9,Rhode Island,document,law,no,no,1,1,0
+us-states,housing_afd009a5,Utah,document,law,no,no,1,1,0
 us-states,housing_afdc90fe,North Carolina,document,law,no,no,1,1,0
+us-states,housing_b01392b3,Maryland,document,law,no,no,1,0,0
+us-states,housing_b02ce870,Washington,document,law,no,no,1,1,0
 us-states,housing_b06c2442,Rhode Island,document,law,no,no,1,1,0
 us-states,housing_b0d1b9eb,Mississippi,document,law,no,no,1,1,0
+us-states,housing_b1516a50,New Mexico,document,law,yes,no,1,1,0
+us-states,housing_b15e5777,Tennessee,document,law,no,no,1,1,0
+us-states,housing_b194babf,North Carolina,document,law,no,no,1,1,0
+us-states,housing_b1a82480,Vermont,document,law,no,no,1,0,0
+us-states,housing_b1f35659,Virginia,document,law,no,yes,1,1,0
+us-states,housing_b2b94982,Utah,document,law,no,no,1,1,0
+us-states,housing_b3958740,New Mexico,document,law,no,no,1,1,0
+us-states,housing_b44e1845,New York,document,law,no,no,1,1,0
+us-states,housing_b4d5d332,Wisconsin,document,law,no,no,1,1,0
 us-states,housing_b692394a,South Dakota,document,law,yes,yes,1,1,0
+us-states,housing_b6d604e5,South Carolina,document,law,no,no,1,1,0
+us-states,housing_b6e3960b,Maine,document,law,yes,yes,1,1,0
+us-states,housing_b6e5f377,New Hampshire,document,law,no,no,1,1,0
 us-states,housing_b739e063,South Carolina,document,law,no,no,1,1,0
+us-states,housing_b7469dce,District of Columbia,document,law,yes,yes,1,1,0
+us-states,housing_b76e469a,Montana,document,law,no,no,1,1,0
 us-states,housing_b7818b1d,Utah,document,law,no,no,1,1,0
+us-states,housing_b7887a5d,Alaska,document,law,no,no,1,1,0
+us-states,housing_b78d7987,Colorado,document,law,yes,yes,1,1,0
+us-states,housing_b81372c3,New York,document,law,yes,no,1,1,0
+us-states,housing_b88f9d6e,Wyoming,document,law,yes,yes,1,1,0
+us-states,housing_b89ebc6e,Connecticut,document,law,yes,yes,1,1,0
+us-states,housing_b8faad57,Maine,document,law,no,no,1,0,0
+us-states,housing_b97918d4,Utah,document,law,no,no,1,1,0
+us-states,housing_b988c5e8,New York,document,law,no,no,1,1,0
 us-states,housing_b9cae23d,Idaho,document,law,yes,yes,1,1,0
 us-states,housing_ba0628f9,Ohio,document,law,yes,yes,1,0,0
+us-states,housing_ba66b64b,Kansas,document,law,no,no,1,1,0
+us-states,housing_babd9b09,Indiana,document,law,no,no,1,1,0
 us-states,housing_babfe7a1,Maine,document,law,no,yes,1,0,0
+us-states,housing_bb3357a8,Maine,document,law,no,no,1,1,0
+us-states,housing_bb3ca462,Texas,document,law,no,no,1,0,0
+us-states,housing_bbf2a27d,Rhode Island,document,law,no,no,1,1,0
+us-states,housing_bc0c1c34,Nevada,document,law,yes,yes,1,0,0
+us-states,housing_bc77fd6c,Missouri,document,law,no,no,1,0,0
+us-states,housing_bcbce619,Washington,document,law,yes,yes,1,1,0
 us-states,housing_bccfeb3e,Washington,document,law,no,no,1,1,0
+us-states,housing_bce16abc,Washington,document,law,yes,yes,1,1,0
 us-states,housing_bd51d2fa,Indiana,document,law,no,no,1,1,0
+us-states,housing_bd9e86ff,Montana,document,law,yes,yes,1,1,0
+us-states,housing_bdfd5267,South Dakota,document,law,no,no,1,1,0
+us-states,housing_be24e6bf,Arkansas,document,law,no,no,1,1,0
+us-states,housing_be59c119,Alabama,document,law,no,no,1,1,0
 us-states,housing_be82f970,Arizona,document,law,no,yes,1,1,0
+us-states,housing_be8c554b,Indiana,document,law,no,no,1,1,0
+us-states,housing_bee7bc29,South Dakota,document,law,no,no,1,1,0
 us-states,housing_bf2b9f0d,Georgia,document,law,no,no,1,1,0
+us-states,housing_bf5b4f69,Missouri,document,law,no,no,1,1,0
+us-states,housing_bf6e0c8a,Maine,document,law,no,no,1,1,0
+us-states,housing_bfec2730,New Hampshire,document,law,yes,yes,1,1,0
 us-states,housing_bff82e37,Nebraska,document,law,yes,yes,1,1,0
+us-states,housing_c120ca96,South Carolina,document,law,no,no,1,1,0
+us-states,housing_c1388c10,Iowa,document,law,no,no,1,1,0
 us-states,housing_c1865302,Arizona,document,law,yes,yes,1,1,0
+us-states,housing_c25aaca0,Rhode Island,document,law,yes,yes,1,1,0
+us-states,housing_c266d965,Vermont,document,law,no,yes,1,0,0
+us-states,housing_c292cd3e,Illinois,document,law,no,yes,1,1,0
+us-states,housing_c2a41a89,Florida,document,law,no,no,1,1,0
+us-states,housing_c2b16fa6,Missouri,document,law,no,no,1,1,0
+us-states,housing_c307e9ea,Rhode Island,document,law,no,no,1,1,0
+us-states,housing_c30c1f7f,District of Columbia,document,law,no,no,1,1,0
 us-states,housing_c3300d67,Mississippi,document,law,yes,no,1,1,0
+us-states,housing_c3b0cdb6,Tennessee,document,law,no,no,1,1,0
+us-states,housing_c44ba05e,Rhode Island,document,law,yes,yes,1,1,0
+us-states,housing_c457ab49,Michigan,document,law,no,no,1,1,0
+us-states,housing_c45ffeec,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_c4d0e261,New Jersey,document,law,no,no,1,1,0
+us-states,housing_c512a536,North Carolina,document,law,no,no,1,1,0
+us-states,housing_c526a444,North Carolina,document,law,no,no,1,1,0
 us-states,housing_c5834738,Vermont,document,law,no,yes,1,0,0
+us-states,housing_c69ce927,Alaska,document,law,yes,yes,1,1,0
+us-states,housing_c6d2c955,Louisiana,document,law,yes,yes,1,1,0
 us-states,housing_c7293b43,Utah,document,law,yes,yes,1,1,0
+us-states,housing_c7510e93,Vermont,document,law,no,no,1,1,0
 us-states,housing_c7bfbe18,Virginia,document,law,no,no,1,1,0
+us-states,housing_c7c11336,Delaware,document,law,no,yes,1,0,0
+us-states,housing_c7d83f78,Washington,document,law,yes,yes,1,1,0
+us-states,housing_c8b009e7,California,document,law,no,yes,1,0,0
 us-states,housing_c8e3f060,Ohio,document,law,no,no,1,1,0
+us-states,housing_c983ced2,Washington,document,law,no,no,1,1,0
+us-states,housing_c98e3371,Missouri,document,law,no,no,1,1,0
+us-states,housing_c9ee98fe,Missouri,document,law,no,no,1,1,0
+us-states,housing_cb3c0cdd,Wyoming,document,law,no,no,1,1,0
+us-states,housing_cb850bd1,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_cb8d8dc7,Missouri,document,law,no,no,1,1,0
 us-states,housing_cbb76bfa,Wyoming,document,law,no,no,1,1,0
+us-states,housing_cbc3541f,Wisconsin,document,law,no,no,1,1,0
 us-states,housing_cc669129,Texas,document,law,no,yes,1,1,0
+us-states,housing_cc9ddac6,Alaska,document,law,no,no,1,1,0
+us-states,housing_ccb48e69,Oregon,document,law,no,no,1,1,0
+us-states,housing_ccbb8078,Wyoming,document,law,no,no,1,1,0
+us-states,housing_ccc7c967,Michigan,document,law,yes,yes,1,1,0
+us-states,housing_cd71e316,Idaho,document,law,no,no,1,1,0
+us-states,housing_cda045c2,Wyoming,document,law,no,no,1,1,0
 us-states,housing_cde7585f,New Jersey,document,law,no,no,1,1,0
+us-states,housing_ce0f8528,Louisiana,document,law,no,no,1,1,0
+us-states,housing_cead77a0,Iowa,document,law,no,no,1,1,0
+us-states,housing_cee39c1d,District of Columbia,document,law,no,no,1,1,0
+us-states,housing_cf181b17,Washington,document,law,no,no,1,1,0
 us-states,housing_cf4eac9a,Maine,document,law,no,no,1,1,0
 us-states,housing_cf4f8a9d,Montana,document,law,yes,yes,1,1,0
+us-states,housing_cf9a97db,Texas,document,law,yes,yes,1,0,0
+us-states,housing_cfcd5982,Tennessee,document,law,no,no,1,1,0
+us-states,housing_cfde357d,Maryland,document,law,no,no,1,0,0
+us-states,housing_d04ebbeb,Wyoming,document,law,no,no,1,1,0
+us-states,housing_d074d45f,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_d0e49bb0,Illinois,document,law,no,no,1,1,0
+us-states,housing_d15cd3ba,Nebraska,document,law,no,no,1,1,0
 us-states,housing_d1a8ae8d,Michigan,document,law,yes,yes,1,1,0
 us-states,housing_d1c9e201,Massachusetts,document,law,no,yes,1,0,0
 us-states,housing_d1d78f5c,South Dakota,document,law,no,no,1,1,0
+us-states,housing_d24332f1,New Hampshire,document,law,yes,yes,1,1,0
+us-states,housing_d2bd4a79,Montana,document,law,no,no,1,1,0
+us-states,housing_d3714981,Tennessee,document,law,yes,yes,1,1,0
+us-states,housing_d3d6ac26,Hawaii,document,law,yes,yes,1,1,0
 us-states,housing_d3e8481c,Hawaii,document,law,yes,yes,1,1,0
+us-states,housing_d502530c,Utah,document,law,no,no,1,1,0
+us-states,housing_d61299b0,Tennessee,document,law,yes,yes,1,0,0
+us-states,housing_d638e538,South Dakota,document,law,no,no,1,1,0
+us-states,housing_d6f89bc1,Virginia,document,law,yes,yes,1,1,0
+us-states,housing_d753efe9,Kansas,document,law,no,no,1,1,0
 us-states,housing_d81c29c7,District of Columbia,document,law,yes,yes,1,1,0
+us-states,housing_d84b1ff8,Georgia,document,law,no,no,1,1,0
+us-states,housing_d8898f01,Tennessee,document,law,no,no,1,1,0
+us-states,housing_d901b791,New Jersey,document,law,no,no,1,1,0
+us-states,housing_d9d85f89,Illinois,document,law,no,no,1,1,0
+us-states,housing_d9fb9c93,South Dakota,document,law,no,yes,1,0,0
+us-states,housing_da4a677c,Oregon,document,law,no,no,1,1,0
+us-states,housing_db4a29d1,Wisconsin,document,law,yes,yes,1,1,0
+us-states,housing_db5b22e3,Virginia,document,law,yes,yes,1,1,0
+us-states,housing_db95d77b,Oregon,document,law,no,no,1,1,0
+us-states,housing_dd0dfd45,Hawaii,document,law,yes,no,1,1,0
+us-states,housing_dd225250,South Carolina,document,law,yes,yes,1,0,0
+us-states,housing_dd6fd7e9,Michigan,document,law,no,no,1,1,0
+us-states,housing_dd7aa026,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_dd86fb41,Arkansas,document,law,yes,yes,1,1,0
 us-states,housing_debf289e,New Jersey,document,law,no,no,1,1,0
+us-states,housing_df0a3d87,Nevada,document,law,no,no,1,1,0
+us-states,housing_e11fa792,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_e181d848,Indiana,document,law,no,no,1,1,0
+us-states,housing_e21fff9c,Connecticut,document,law,no,no,1,1,0
+us-states,housing_e2431a96,South Dakota,document,law,no,no,1,1,0
+us-states,housing_e2a8e786,Mississippi,document,law,yes,yes,1,0,0
+us-states,housing_e3ae2bfd,North Carolina,document,law,no,no,1,1,0
+us-states,housing_e3ceb85e,Alabama,document,law,no,no,1,1,0
 us-states,housing_e3f84e6e,Tennessee,document,law,yes,yes,1,1,0
+us-states,housing_e42cccd2,Florida,document,law,no,no,1,1,0
+us-states,housing_e4c71228,Florida,document,law,yes,yes,1,1,0
 us-states,housing_e4dd2e9a,New Hampshire,document,law,yes,yes,1,1,0
+us-states,housing_e4f40c7c,Montana,document,law,no,no,1,1,0
+us-states,housing_e53a07d5,Illinois,document,law,no,no,1,1,0
+us-states,housing_e549e275,District of Columbia,document,law,no,no,1,1,0
 us-states,housing_e563d3d5,Rhode Island,document,law,no,no,1,1,0
+us-states,housing_e5b22b55,Illinois,document,law,yes,yes,1,1,0
+us-states,housing_e7019192,Maryland,document,law,no,no,1,0,0
+us-states,housing_e715c2d5,Nevada,document,law,yes,yes,1,1,0
 us-states,housing_e77f4aa8,Nevada,document,law,no,no,1,1,0
+us-states,housing_e7b56d49,Rhode Island,document,law,yes,yes,1,1,0
 us-states,housing_e7fe1478,North Carolina,document,law,no,no,1,1,0
+us-states,housing_e883988b,Michigan,document,law,no,no,1,1,0
+us-states,housing_e8bbf60f,Virginia,document,law,no,no,1,1,0
 us-states,housing_e972b01c,Iowa,document,law,no,no,1,1,0
 us-states,housing_e98ea260,Oregon,document,law,no,no,1,1,0
 us-states,housing_e9c40d61,Ohio,document,law,yes,yes,1,1,0
+us-states,housing_e9f7b19d,West Virginia,document,law,no,no,1,1,0
+us-states,housing_ea1c4fe0,Florida,document,law,no,no,1,1,0
+us-states,housing_ea409cbd,Washington,document,law,yes,yes,1,1,0
+us-states,housing_ea688871,Wyoming,document,law,yes,yes,1,1,0
+us-states,housing_eae5c622,Michigan,document,law,no,no,1,1,0
+us-states,housing_ebb4fcdc,Maryland,document,law,yes,yes,1,1,0
+us-states,housing_ec0f55a7,Virginia,document,law,yes,yes,1,1,0
 us-states,housing_ec25844e,Montana,document,law,no,no,1,1,0
 us-states,housing_ec4a7cea,Hawaii,document,law,no,no,1,1,0
+us-states,housing_ecb5ecfb,Nebraska,document,law,yes,yes,1,1,0
+us-states,housing_ecbbe2d8,New Mexico,document,law,no,no,1,1,0
+us-states,housing_ed83a744,Indiana,document,law,no,no,1,1,0
+us-states,housing_eda4eb4c,California,document,law,no,no,1,1,0
 us-states,housing_ee0a37ba,Ohio,document,law,no,no,1,0,0
+us-states,housing_eed605d8,Georgia,document,law,no,no,1,1,0
+us-states,housing_ef22c1df,Ohio,document,law,no,no,1,1,0
+us-states,housing_ef3bc2dc,Montana,document,law,yes,yes,1,1,0
+us-states,housing_ef3d22bd,Idaho,document,law,no,no,1,1,0
+us-states,housing_ef9b9b4b,Montana,document,law,no,no,1,1,0
+us-states,housing_efd4d061,Louisiana,document,law,yes,no,1,1,0
+us-states,housing_f05c4276,Georgia,document,law,no,no,1,1,0
+us-states,housing_f061a019,New Jersey,document,law,yes,yes,1,1,0
+us-states,housing_f08268bd,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_f0868c34,New York,document,law,no,no,1,1,0
 us-states,housing_f0a0d4df,District of Columbia,document,law,no,no,1,1,0
+us-states,housing_f127d738,Colorado,document,law,yes,yes,1,1,0
+us-states,housing_f17646e0,Maryland,document,law,no,yes,1,0,0
+us-states,housing_f1aa8c46,Puerto Rico,document,law,no,no,1,1,0
 us-states,housing_f1aeaa3b,Indiana,document,law,no,no,1,0,0
 us-states,housing_f23d67e7,South Dakota,document,law,no,no,1,1,0
+us-states,housing_f3b62a08,New Hampshire,document,law,no,no,1,1,0
+us-states,housing_f4288b5f,Arkansas,document,law,no,no,1,1,0
 us-states,housing_f567a4d3,New Mexico,document,law,yes,yes,1,1,0
 us-states,housing_f5b1321b,Nebraska,document,law,yes,yes,1,1,0
+us-states,housing_f60b6f81,Indiana,document,law,no,no,1,1,0
+us-states,housing_f7ec3c55,North Carolina,document,law,no,no,1,1,0
 us-states,housing_f8060719,Rhode Island,document,law,no,no,1,1,0
+us-states,housing_f80c9b5c,New Hampshire,document,law,no,no,1,1,0
+us-states,housing_f8a29ef2,Virginia,document,law,no,no,1,1,0
+us-states,housing_f8d7af3b,Nevada,document,law,yes,yes,1,1,0
+us-states,housing_f8f43801,South Dakota,document,law,no,no,1,1,0
 us-states,housing_f944b95b,Tennessee,document,law,no,yes,1,0,0
+us-states,housing_f9aec5d1,Virginia,document,law,yes,yes,1,0,0
+us-states,housing_fa498172,Maryland,document,law,no,yes,1,0,0
+us-states,housing_fa84bef8,New Hampshire,document,law,yes,yes,1,1,0
 us-states,housing_fa9d652b,Florida,document,law,no,no,1,1,0
+us-states,housing_faa8222b,Maine,document,law,no,yes,1,0,0
+us-states,housing_fabfcbda,Vermont,document,law,no,no,1,1,0
+us-states,housing_fac6fe7e,South Carolina,document,law,no,no,1,1,0
+us-states,housing_fad63c0c,California,document,law,no,yes,1,0,0
+us-states,housing_fae87b7b,Puerto Rico,document,law,no,no,1,0,0
+us-states,housing_fb82df7b,Kansas,document,law,yes,yes,1,1,0
+us-states,housing_fbd59059,Utah,document,law,yes,yes,1,1,0
+us-states,housing_fc4067b6,West Virginia,document,law,no,no,1,1,0
+us-states,housing_fcd2d088,Iowa,document,law,yes,yes,1,1,0
+us-states,housing_fcfaa091,Nevada,document,law,no,no,1,1,0
+us-states,housing_fd383d0b,Nevada,document,law,yes,yes,1,1,0
+us-states,housing_fd874f33,New Mexico,document,law,no,no,1,1,0
 us-states,housing_fe047aa9,Connecticut,document,law,yes,yes,1,0,0
+us-states,housing_fe20d9f5,Delaware,document,law,no,no,1,1,0
+us-states,housing_fea11e18,South Carolina,document,law,yes,yes,1,1,0
+us-states,housing_fed9a241,New Hampshire,document,law,yes,yes,1,1,0
+us-states,housing_ff9828a7,Wisconsin,document,law,no,no,1,1,0
+us-states,housing_ffac1635,Tennessee,document,law,no,no,1,1,0
+us-states,housing_ffd905a2,Puerto Rico,document,law,yes,yes,1,1,0
 us-states,housing_88fcf13b,South Dakota,document,memory,no,no,1,0,0
 us-states,housing_88fcf13b,South Dakota,direct,law,no,no,1,1,0
 us-states,housing_88fcf13b,South Dakota,translate,law,no,no,1,0,0
@@ -2367,6 +3497,7 @@ us-states,housing_3519f523,Texas,direct,law,yes,yes,1,1,0
 us-states,housing_3519f523,Texas,translate,law,yes,yes,1,1,0
 us-states,housing_712a0953,Nebraska,document,memory,no,no,1,1,0
 us-states,housing_712a0953,Nebraska,direct,law,no,no,1,1,0
+us-states,housing_712a0953,Nebraska,translate,law,no,no,1,1,0
 us-states,housing_230d95ff,Washington,document,memory,yes,yes,1,0,0
 us-states,housing_230d95ff,Washington,direct,law,yes,yes,1,1,0
 us-states,housing_230d95ff,Washington,translate,law,yes,yes,1,1,0
