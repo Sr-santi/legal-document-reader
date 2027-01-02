@@ -22,5 +22,8 @@
  ]},
  "co-rental": {"repo": "legalize-dev/legalize-co", "path": "co/LEY-820-2003.md", "official": "https://www.suin-juriscol.gov.co/viewDocument.asp?id=1669010", "versions": [
   {"commit": "850d83e6ac074b9d9c89a3117045d5c1acdd1608", "published": "2016-12-28", "effective": null, "reform": "1669010"}
+ ]},
+ "uk-rental": {"repo": "legalize-dev/legalize-uk", "path": "uk/ukpga-2019-4.md", "official": "https://www.legislation.gov.uk/ukpga/2019/4", "versions": [
+  {"commit": "bcb6a089fc9d4a88067d001cf90c798bf1389e71", "published": "2019-06-01", "effective": null, "reform": "uksi/2019/857"}
  ]}
 }

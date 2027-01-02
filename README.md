@@ -2,7 +2,7 @@
 
 Give it a contract in English or Spanish (PDF or scan). It splits the contract into clauses, finds the ones about nine topics (payment, termination, liability, and others), and marks them on a picture of the page.
 
-It runs on a normal computer, without a GPU or a paid API, and the contract never leaves the computer. **It is an experiment, not legal advice:** it can miss a clause.
+The reader runs on a normal computer, without a GPU or a paid API, and the contract never leaves the computer. Only the second experiment below uses a paid model, with public contracts. **It is an experiment, not legal advice:** it can miss a clause.
 
 ## Use it
 
@@ -60,12 +60,12 @@ uv run python test_reader.py
 
 ## Data set: rental laws
 
-Two laws from [Legalize](https://github.com/legalize-dev/legalize), which saves each reform of a law as a dated commit: the rental laws of Spain (Ley 29/1994) and Colombia (Ley 820 of 2003).
+Three laws from [Legalize](https://github.com/legalize-dev/legalize), which saves each reform of a law as a dated commit: the rental laws of Spain (Ley 29/1994), Colombia (Ley 820 of 2003) and England (Tenant Fees Act 2019).
 
 | Part | What it has | Where |
 |:--|:--|:--|
 | Real changes | 160 articles of the law of Spain before and after a reform. In 71 of them a period changes, such as "3 years" | `data/laws/changes.jsonl`, made by `laws.py` |
-| Clauses against the law | 20 invented clauses in Spanish with the answer and the exact quote: 10 invalid, 6 valid, 4 changed by the law | [law-clauses.json](law-clauses.json) |
+| Clauses against the law | 30 invented clauses in English and Spanish with the answer and the exact quote: 15 invalid, 11 valid, 4 changed by the law | [law-clauses.json](law-clauses.json) |
 
 "Changed by the law" means that the clause is allowed, but the law completes it. For example, a rental of one year in Spain can be extended by the tenant up to 5 years. Two clauses appear twice with different dates, because the law changed and so does the answer.
 
@@ -77,9 +77,66 @@ uv run python test_laws.py
 **Checks.** Each quote is in the law that applied on the date of the contract. The 40 articles of Spain in force in 2013 and in 2023 are the same as in the official page of the BOE. The quotes of Colombia are also in the text of the Senado and of Función Pública.
 
 **Limits**
-- **No lawyer has reviewed the answers yet.** They are only about these two laws, and not about regional rules, decrees or court decisions.
-- From Colombia we only use the text in force. Its history in Legalize has gaps: two articles disappear for some years.
+- **No lawyer has reviewed the answers yet.** They are only about these three laws, and not about regional rules, decrees or court decisions.
+- From Colombia and England we only use the text in force. The history of Colombia in Legalize has gaps, and the versions of the English law only change the format.
 - Spain approved, cancelled and approved again a large reform between 30 September and 7 October 2026, so 97 of the 160 changes are from those days. Results must be shown by reform, and not only as one total.
+
+## Second experiment: are the answers of a model right, in English and Spanish?
+
+**Question.** Can a cheap model answer about contracts and laws and prove it with a quote? Does a logic solver (Z3) make it better? Does it work the same in Spanish?
+
+**Procedure.** One model, DeepSeek V4.1 Flash (version 1214), 1 January 2027. The prompts were adjusted on 20 other contracts.
+
+| Test | Size | Languages |
+|:--|:--|:--|
+| [ContractNLI](https://stanfordnlp.github.io/contract-nli/): does the contract support, contradict or not mention a statement? | 60 real confidentiality agreements (NDAs), 17 statements each | English, and a translation to Spanish made by the same model |
+| Our clauses: is it valid under the law of that place and date? | 30 clauses: Spain, Colombia, England | The clause in both languages, the law in its own |
+| [DeonticBench](https://huggingface.co/datasets/gydou/DeonticBench), housing: yes or no questions | 150 questions, 47 states and territories of the US | The question in both languages, the law in English |
+
+**Contracts.** "Model" answers directly. "Solver" means that the model writes the rules of the contract and Z3 decides.
+
+| | Right answers | Contradictions (F1) | Real among its contradiction warnings | Cites a correct sentence* |
+|:--|--:|--:|--:|--:|
+| Model, English | **79.7%** | 0.593 | 73 of 147 | 98.9% |
+| Model, Spanish | **79.4%** | 0.604 | 71 of 136 | 98.7% |
+| Solver, English | 76.4% | 0.626 | 62 of 99 | 98.4% |
+| Solver, Spanish | 72.0% | 0.631 | 65 of 107 | 98.3% |
+
+\* When the answer is right. Always choosing the most common answer would be right 46.5% of the time.
+
+**Laws.** "Memory" means that the model does not see the law.
+
+| Right answers | Memory, English | Memory, Spanish | With the law, English | With the law, Spanish |
+|:--|--:|--:|--:|--:|
+| States of the US | 72.0% | 71.3% | **88.0%** | **86.7%** |
+| Our clauses | 27 of 30 | 25 of 30 | **29 of 30** | **29 of 30** |
+
+**Results**
+- **Giving the law to the model helps clearly:** 16.0 points more in the states of the US (95% range: 8.7 to 23.4), and 15.3 in Spanish (7.9 to 22.4).
+- **Spanish and English are similar** when the model answers directly: 0.3 points of difference in contracts (-4.5 to +2.7) and 1.3 in laws (-5.5 to +3.0).
+- **The solver does not give better answers.** It loses 3.3 points in English (-6.9 to +0.1) and 7.5 in Spanish (-11.9 to -3.4). Often the model writes a condition and does not connect it with the rest, so the solver cannot conclude anything.
+- **The solver gives fewer false warnings of contradiction,** but it also misses more. Its F1 is not clearly better: +3.3 points in English (-4.3 to +10.6).
+- **It can work as a second opinion.** In English the two agree in 80.4% of the answers, and then 85.9% are right. When they do not agree, the model is right in 54.5%: those are the ones to review first.
+
+**Limits**
+- **Contradictions are still weak.** The model finds 73 of 99 in English, and half of its warnings are false.
+- The contracts in Spanish are translations, not real contracts from a Spanish-speaking country. The same model translated them. One of the 60 could not be translated, and its answers count as wrong.
+- Our clauses are few and easy: the model knows most of them from memory. Nobody else has reviewed their answers.
+- The facts that each statement means for the solver were written by hand. A new kind of contract needs new ones.
+- We used 60 of the 123 test contracts to keep the cost low. The best result in the paper of ContractNLI, with a trained model and all the contracts, is 88.5%, so the two numbers cannot be compared exactly.
+- A quote counts only if it is copied exactly. In our clauses 54 of 60 passed; the other 6 join real parts of the law with "...".
+
+Repeat it (about $1.60, with a limit of $1.90 in the code):
+
+```sh
+uv run --group bench python bench.py report    # the tables, from results-benchmarks.csv, free
+uv run --group bench python bench.py test      # needs OPENROUTER_API_KEY and the data
+uv run --group bench python test_bench.py
+```
+
+The data goes in `data/contract-nli/contract-nli.zip` ([download](https://stanfordnlp.github.io/contract-nli/resources/contract-nli.zip)) and `data/deonticbench/housing.parquet` ([download](https://huggingface.co/datasets/gydou/DeonticBench/resolve/main/housing/whole-00000-of-00001.parquet)). Create also the folder `data/answers`.
+
+We also checked [CLAUSE](https://github.com/clause-legal/clause-legal.github.io), a set of contracts with inserted contradictions, and did not use it. In 12 random cases out of 545 we did not find a clear contradiction.
 
 ## What comes next
 
@@ -89,5 +146,6 @@ The [plan](docs/PLAN.md): write the rules of the contract with a quote for each 
 
 - **The code of this repository** is under [Apache 2.0](LICENSE).
 - **OCRia-nano-1.5** is not completely open. It is free for research, personal use, and companies under US$2M in both revenue and funding. It cannot be used in a product that competes with LlamaParse or LlamaCloud. Read [its licence](https://huggingface.co/llamaindex/OCRia-nano/blob/main/LICENSE) before any commercial use. The model is downloaded by you and is not in this repository.
-- **The laws** are official texts. Source of the Spanish law: Agencia Estatal Boletín Oficial del Estado (https://www.boe.es). Source of the Colombian law: SUIN-Juriscol, Ministerio de Justicia y del Derecho. They come through Legalize, are not in this repository, and are not an official version.
+- **The laws** are official texts. Source of the Spanish law: Agencia Estatal Boletín Oficial del Estado (https://www.boe.es). Source of the Colombian law: SUIN-Juriscol, Ministerio de Justicia y del Derecho. Source of the English law: legislation.gov.uk, © Crown and database right, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). They come through Legalize, are not in this repository, and are not an official version.
+- **ContractNLI** is from Hitachi America, Ltd. and **DeonticBench** from its authors, both with licence CC BY 4.0. They are not in this repository; `results-benchmarks.csv` has only their identifiers and labels.
 - **CUAD** is from The Atticus Project, licence CC BY 4.0. It is not in this repository either.

@@ -22,6 +22,11 @@ def test_colombian_headings():
     assert list(laws.articles("##### **Artículo 1º.** *Objeto*.\n##### **Artículo 3** º. *Forma*.\n### **CAPITULO II**\n##### **Artículo 16.** *Depósitos*.")) == ["1", "3", "16"]
 
 
+def test_british_headings():
+    text = "##### 3\nA payment.\n## SCHEDULE 1\n#### Rent\n##### 1\nRent."
+    assert list(laws.articles('country: "uk"\n' + text)) == ["section 3", "schedule 1 paragraph 1"] and not laws.articles(text)
+
+
 def test_same_clause_other_date():
     clauses = {clause["id"]: clause for clause in json.loads((laws.HERE / "law-clauses.json").read_text())}
     for one, other in (("es-04", "es-05"), ("es-06", "es-07")):
@@ -31,5 +36,6 @@ def test_same_clause_other_date():
 if __name__ == "__main__":
     test_changes()
     test_colombian_headings()
+    test_british_headings()
     test_same_clause_other_date()
     print("ok")

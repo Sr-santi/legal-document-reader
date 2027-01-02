@@ -5,7 +5,11 @@ description = "Finds the clauses of a contract and shows where they are on the p
 requires-python = ">=3.12"
 dependencies = ["liteparse>=2.23", "tantivy"]
 
+[dependency-groups]
+bench = ["pyarrow", "z3-solver"]
+
 [tool.uv]
+default-groups = []
 package = false
 # Skip anything published in the last days: malicious uploads are usually caught within hours.
 exclude-newer = "2026-12-19T00:00:00Z"

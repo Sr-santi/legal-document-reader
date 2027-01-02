@@ -38,12 +38,12 @@ Most of these ideas come from [Open Math Harness](https://github.com/openmathmod
 ## Steps
 
 1. **Start the repository.** Done.
-2. **Answers with citations.** Measure how often the quote really supports the answer.
+2. **Answers with citations.** Measured in English and Spanish: [second experiment](../README.md#second-experiment-are-the-answers-of-a-model-right-in-english-and-spanish). Not in the reader yet.
 3. **Extract the contract model** from 5 short public contracts. A person reviews each rule next to its quote.
-4. **Find contradictions.** Insert known ones, and count those found and the false alarms. Compare with asking the language model alone.
+4. **Find contradictions.** Insert known ones, and count those found and the false alarms. Compare with asking the language model alone. The first measure says that the solver is a second opinion, not the judge: it gave fewer false warnings, but not better answers.
 5. **Propose changes** on a copy. The original is never edited. Export a list of changes.
 
-6. **Check the contract against the law** of its date. The first data is ready: the [rental laws of Spain and Colombia](../README.md#data-set-rental-laws). Here the answer can also be "changed by the law".
+6. **Check the contract against the law** of its date. First measure done with Spain, Colombia, England and the states of the US: the text of the law must always be given to the model. Here the answer can also be "changed by the law".
 
 Later: search by meaning, contracts in Spanish, use cases.
 
@@ -78,4 +78,4 @@ The real rules will be harder for the solver than the invented ones, so we measu
 
 ## Read before step 3
 
-[Symboleo](https://ruor.uottawa.ca/items/bb41b2ef-3709-46b1-be30-bc44469a7e85) (contracts as obligations, powers and events), [Catala](https://arxiv.org/abs/2103.03198) (law as code, with exceptions), and [CLAUSE](https://arxiv.org/abs/2511.00340) (contracts with inserted contradictions; its licence is not checked yet).
+[Symboleo](https://ruor.uottawa.ca/items/bb41b2ef-3709-46b1-be30-bc44469a7e85) (contracts as obligations, powers and events), [Catala](https://arxiv.org/abs/2103.03198) (law as code, with exceptions), and [CLAUSE](https://arxiv.org/abs/2511.00340) (contracts with inserted contradictions; we checked it and do not use its labels).

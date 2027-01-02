@@ -1,4 +1,4 @@
-"""Builds a small data set from the rental laws of Spain and Colombia, as saved by Legalize: each reform is a dated commit.
+"""Builds a small data set from the rental laws of Spain, Colombia and England, as saved by Legalize: each reform is a dated commit.
 
 python laws.py     downloads the versions to data/laws and writes changes.jsonl: each article before and after a reform
 
@@ -12,6 +12,7 @@ HERE = Path(__file__).parent
 DATA = HERE / "data" / "laws"
 LAWS = json.loads((HERE / "law-versions.json").read_text())  # the exact commits, so that everybody builds the same data
 ARTICLE = re.compile(r"#{2,6}\W*Art[ií]culo\W*(\d+)(?:\W*\b(bis|ter)\b)?", re.I)
+SECTION, SCHEDULE = re.compile(r"##### (\d+[A-Z]*)\n"), re.compile(r"## (SCHEDULE \d+[A-Z]*)\n")  # the headings of a British law
 NUMBER = r"(?:\d+|un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|quince|veinte|treinta)"
 PERIOD = re.compile(rf"\b{NUMBER}\b(?: \(\d+\))? (?:primer[oa]s )?(?:años?|mes(?:es)?|días?|mensualidad(?:es)?)\b", re.I)
 
@@ -22,14 +23,18 @@ def get(url):
 
 def articles(text):
     """{number: text} of each article, without the editor's notes (lines that start with ">")."""
-    found = {}
+    found, schedule, british = {}, "", 'country: "uk"' in text
     for part in re.split(r"(?m)^(?=#{1,6} )", "\n".join(line for line in text.splitlines() if not line.startswith(">"))):
-        if match := ARTICLE.match(part): found[" ".join(filter(None, match.groups())).lower()] = re.sub(r"\s+", " ", re.sub(r"[#*\\]", "", part)).strip()
+        if match := SCHEDULE.match(part): schedule = match[1].lower()
+        if match := ARTICLE.match(part): name = " ".join(filter(None, match.groups())).lower()
+        elif british and (match := SECTION.match(part)): name = f"{schedule} paragraph {match[1]}" if schedule else f"section {match[1]}"
+        else: continue
+        found[name] = re.sub(r"\s+", " ", re.sub(r"[#*\\]", "", part)).strip()
     return found
 
 
 def versions(name):
-    """The versions of a law with their articles, the oldest first. Colombia has only the last one: its history in Legalize has gaps."""
+    """The versions of a law with their articles, the oldest first. Colombia and England have only the last one: the history of the first has gaps, and the second only changed its format."""
     law, folder = LAWS[name], DATA / "versions" / name
     folder.mkdir(parents=True, exist_ok=True)
 
@@ -49,7 +54,7 @@ def in_force(history, date):
 
 def changes(name, history):
     for before, after in zip(history, history[1:]):
-        for number in sorted(before["articles"].keys() | after["articles"].keys(), key=lambda n: (int(n.split()[0]), n)):
+        for number in sorted(before["articles"].keys() | after["articles"].keys(), key=lambda n: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", n)]):
             old, new = before["articles"].get(number), after["articles"].get(number)
             if old == new: continue
             periods = [sorted(period.lower() for period in PERIOD.findall(text or "")) for text in (old, new)]
