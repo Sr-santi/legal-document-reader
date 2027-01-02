@@ -1,4 +1,4 @@
-"""Measures the answers of a model about contracts and rental laws, in English and Spanish.
+"""Measures the answers of a model about contracts and rental laws. Every document is read in the language in which it was written.
 
 uv run --group bench python bench.py dev      20 development contracts, to adjust the prompts
 uv run --group bench python bench.py test     60 test contracts, the clauses and the states; writes results-benchmarks.csv
@@ -9,6 +9,11 @@ nda        does the contract support, contradict or not mention a statement? (Co
 clauses    is a rental clause valid under the law of Spain, Colombia or England on its date? (law-clauses.json + Legalize)
 us-states  questions about the housing law of the states of the US (DeonticBench)
            both with the text of the law ("law") and without it ("memory")
+
+The user can ask in another language, and there are three ways to compare:
+document   the question is in the language of the document
+direct     the question is in Spanish and the document in English
+translate  the same question in Spanish, translated to English before reading the document
 
 The key is read from OPENROUTER_API_KEY. Answers are saved in data/answers, so that nothing is paid twice.
 """
@@ -22,12 +27,12 @@ import laws
 HERE = Path(__file__).parent
 ANSWERS = HERE / "data" / "answers"
 MODEL, PROVIDER = "deepseek/deepseek-v4.1-flash-1214", "deepinfra"  # one version and one provider, so that the results can be repeated
-LIMIT = 1.90  # dollars, for all the runs together
+LIMIT = 1.98  # dollars, for all the runs together
 LABELS = ("Entailment", "Contradiction", "NotMentioned")
-LANGUAGES = {"en": "English", "es": "Spanish"}
+WAYS = ("document", "direct", "translate")
 CONTRACTS = {"dev": 20, "test": 60}  # drawn from the 61 and 123 of ContractNLI, to stay under the limit
 STATES = 150  # questions drawn from the 759 about the states of the US
-STATEMENTS_ES = {
+STATEMENTS_ES = {  # what a user would ask in Spanish about a contract in English
     "nda-1": "Toda la Información Confidencial deberá ser identificada expresamente por la Parte Divulgadora.",
     "nda-2": "La Información Confidencial solo incluirá información técnica.",
     "nda-3": "La Información Confidencial puede incluir información comunicada verbalmente.",
@@ -82,7 +87,9 @@ CLAUSE = """You check a clause of a rental contract against the law of one place
 JSON: {"answer": "valid", "article": "name of the article", "quote": "exact words of the law, in its original language"}. """ + COMMON
 STATE = """You answer a yes or no question about the housing law of one state of the United States in 2021.
 JSON: {"answer": "yes", "quote": "exact words of the law, in its original language"}. """ + COMMON
-TRANSLATE = """Translate each numbered text into legal Spanish. Keep the meaning, the numbers, the blanks and the defined terms: Receiving Party = Parte Receptora, Disclosing Party = Parte Divulgadora, Confidential Information = Información Confidencial, Agreement = Acuerdo. Do not correct, explain or complete the text.
+TO_SPANISH = """Translate each numbered text into legal Spanish. Keep the meaning, the numbers, the blanks and the defined terms: Receiving Party = Parte Receptora, Disclosing Party = Parte Divulgadora, Confidential Information = Información Confidencial, Agreement = Acuerdo. Do not correct, explain or complete the text.
+JSON: {"texts": {"0": "...", "1": "..."}} with every number once. """ + COMMON
+TO_ENGLISH = """Translate each numbered question or statement of a user into legal English, to search for it in a document in English. Use the words that an English legal document would use. Keep the meaning, the numbers and the difference between "may" and "shall". Do not answer, correct or complete the text.
 JSON: {"texts": {"0": "...", "1": "..."}} with every number once. """ + COMMON
 
 lock = threading.Lock()
@@ -136,19 +143,15 @@ def contracts(split):
     return data["documents"], {name: label["hypothesis"] for name, label in data["labels"].items()}
 
 
-def sentences(document, language):
-    texts = [re.sub(r"\s+", " ", document["text"][a:b]) for a, b in document["spans"]]
-    if language == "en": return texts
-    parts = [range(start, min(start + 40, len(texts))) for start in range(0, len(texts), 40)]
-
-    def check(part):
-        def inner(answer):
-            found = [answer["texts"][str(n)] for n in part]
-            if not all(isinstance(text, str) and (text.strip() or not texts[n].strip()) for n, text in zip(part, found)): raise ValueError
-            return found
-        return inner
-    done = [ask(TRANSLATE, json.dumps({str(n): texts[n] for n in part}, ensure_ascii=False), check(part), think=False) for part in parts]
-    return None if None in done else [text for part in done for text in part]
+def translate(system, texts):
+    """The translated texts, in the same order."""
+    def check(answer):
+        found = [answer["texts"][str(n)] for n in range(len(texts))]
+        if not all(isinstance(text, str) and text.strip() for text in found): raise ValueError
+        return found
+    done = ask(system, json.dumps({str(n): text for n, text in enumerate(texts)}, ensure_ascii=False), check, think=False)
+    if done is None: raise Stop("a question could not be translated")
+    return done
 
 
 def formula(tree, names):
@@ -200,15 +203,14 @@ def decide(rules, statement):
         return "NotMentioned"
 
 
-def nda(document, statements, language, method):
-    texts = sentences(document, language)
-    if texts is None: return [dict(benchmark="nda", id=f"{document['id']}/{name}", group=document["id"], language=language, method=method, gold=a["choice"], answer="not translated", cited="", right="") for name, a in document["annotation_sets"][0]["annotations"].items()]
-    shown = STATEMENTS_ES if language == "es" else statements
-    user = "CONTRACT\n" + "\n".join(f"[{n}] {text}" for n, text in enumerate(texts)) + "\n\nSTATEMENTS\n" + "\n".join(f"{name}: {shown[name]}" + (f" Formula: {json.dumps(FACTS[name])}" if method == "solver" else "") for name in statements)
+def nda(document, shown, way, method):
+    """shown: {id: statement as the model reads it}"""
+    texts = [re.sub(r"\s+", " ", document["text"][a:b]) for a, b in document["spans"]]
+    user = "CONTRACT\n" + "\n".join(f"[{n}] {text}" for n, text in enumerate(texts)) + "\n\nSTATEMENTS\n" + "\n".join(f"{name}: {text}" + (f" Formula: {json.dumps(FACTS[name])}" if method == "solver" else "") for name, text in shown.items())
 
     def check(answer):
         found = {row["id"]: row for row in answer["answers"]}
-        for name in statements:
+        for name in shown:
             row = found[name]
             if not all(isinstance(n, int) and 0 <= n < len(texts) for n in row["sentences"]): raise ValueError
             if method == "model" and row["answer"] not in LABELS: raise ValueError
@@ -219,7 +221,7 @@ def nda(document, statements, language, method):
     for name, gold in document["annotation_sets"][0]["annotations"].items():
         answer = "no answer" if not found else found[name]["answer"] if method == "model" else decide(found[name]["contract"], FACTS[name])
         cited = set(found[name]["sentences"]) if found else set()
-        rows.append(dict(benchmark="nda", id=f"{document['id']}/{name}", group=document["id"], language=language, method=method, gold=gold["choice"], answer=answer, cited=len(cited), right=len(cited & set(gold["spans"]))))
+        rows.append(dict(benchmark="nda", id=f"{document['id']}/{name}", group=document["id"], way=way, method=method, gold=gold["choice"], answer=answer, cited=len(cited), right=len(cited & set(gold["spans"]))))
     return rows
 
 
@@ -228,18 +230,18 @@ def nda(document, statements, language, method):
 def letters(text): return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", str(text)).lower())
 
 
-def one_answer(benchmark, name, group, language, method, gold, allowed, system, user, source):
+def one_answer(benchmark, name, group, way, method, gold, allowed, system, user, source):
     def check(answer):
         if answer["answer"] not in allowed: raise ValueError
         return answer
     found = ask(system, user, check)
     quote = letters(found.get("quote", "")) if found else ""
-    return [dict(benchmark=benchmark, id=name, group=group, language=language, method=method, gold=gold, answer=found["answer"] if found else "no answer", cited=int(bool(quote)), right=int(len(quote) >= 15 and quote in letters(source)))]
+    return [dict(benchmark=benchmark, id=name, group=group, way=way, method=method, gold=gold, answer=found["answer"] if found else "no answer", cited=int(bool(quote)), right=int(len(quote) >= 15 and quote in letters(source)))]
 
 
-def clause(item, law, language, method):
-    user = (f"LAW IN FORCE ON {item['contract_date']}\n{law}\n\n" if method == "law" else "") + f"Place and law: {PLACES[item['law']]}\nDate of the contract: {item['contract_date']}\nFacts: {item['facts'][language]}\nClause: {item['clause'][language]}"
-    return one_answer("clauses", item["id"], item["law"], language, method, item["answer"], ("valid", "invalid", "changed by the law"), CLAUSE, user, law)
+def clause(item, law, method):
+    user = (f"LAW IN FORCE ON {item['contract_date']}\n{law}\n\n" if method == "law" else "") + f"Place and law: {PLACES[item['law']]}\nDate of the contract: {item['contract_date']}\nFacts: {item['facts']}\nClause: {item['clause']}"
+    return one_answer("clauses", item["id"], item["law"], "document", method, item["answer"], ("valid", "invalid", "changed by the law"), CLAUSE, user, law)
 
 
 def states():
@@ -248,12 +250,12 @@ def states():
     return random.Random(0).sample(sorted(rows, key=lambda row: row["id"]), STATES)
 
 
-def state(item, language, method):
+def state(item, way, method):
     question = item["question"]
-    if language == "es":
-        question = ask(TRANSLATE, json.dumps({"0": question}), lambda answer: answer["texts"]["0"], think=False)
+    if way != "document": question = translate(TO_SPANISH, [question])[0]
+    if way == "translate": question = translate(TO_ENGLISH, [question])[0]
     user = (f"LAW\n{item['statutes']}\n\n" if method == "law" else "") + f"State: {item['state']}\nQuestion: {question}"
-    return one_answer("us-states", item["id"], item["state"], language, method, item["label"], ("yes", "no"), STATE, user, item["statutes"])
+    return one_answer("us-states", item["id"], item["state"], way, method, item["label"], ("yes", "no"), STATE, user, item["statutes"])
 
 
 # Results
@@ -278,34 +280,32 @@ def difference(a, b, measure, rounds=2000):
 
 
 def report(rows):
-    def pick(benchmark, method, language): return [r for r in rows if (r["benchmark"], r["method"], r["language"]) == (benchmark, method, language)]
+    def pick(benchmark, method, way): return [r for r in rows if (r["benchmark"], r["method"], r["way"]) == (benchmark, method, way)]
     print(f"{'nda':20}{'answers':>8}{'right':>8}{'F1 contra.':>12}{'F1 support':>12}{'undecided':>11}{'cites proof':>13}{'cites right':>13}")
     for method in ("model", "solver"):
-        for language in LANGUAGES:
-            if not (own := pick("nda", method, language)): continue
+        for way in WAYS:
+            if not (own := pick("nda", method, way)): continue
             proof = [r for r in own if r["gold"] != "NotMentioned" and r["answer"] == r["gold"]]
-            print(f"{method + ', ' + language:20}{len(own):8}{100 * accuracy(own):7.1f}%{f1(own, 'Contradiction'):12.3f}{f1(own, 'Entailment'):12.3f}{sum(r['answer'] not in LABELS for r in own):11}"
+            print(f"{method + ', ' + way:20}{len(own):8}{100 * accuracy(own):7.1f}%{f1(own, 'Contradiction'):12.3f}{f1(own, 'Entailment'):12.3f}{sum(r['answer'] not in LABELS for r in own):11}"
                   f"{100 * sum(int(r['right']) > 0 for r in proof) / max(1, len(proof)):12.1f}%{100 * sum(int(r['right']) for r in proof) / max(1, sum(int(r['cited']) for r in proof)):12.1f}%")
-    for language in LANGUAGES:
-        other = {r["id"]: r["answer"] for r in pick("nda", "solver", language)}
-        same, differ = [[r for r in pick("nda", "model", language) if (r["answer"] == other.get(r["id"])) == equal] for equal in (True, False)]
-        if same and differ: print(f"{language}: both methods agree in {100 * len(same) / len(same + differ):.1f}% of the answers. The model is right in {100 * accuracy(same):.1f}% of them, and in {100 * accuracy(differ):.1f}% of the others")
+    other = {r["id"]: r["answer"] for r in pick("nda", "solver", "document")}
+    same, differ = [[r for r in pick("nda", "model", "document") if (r["answer"] == other.get(r["id"])) == equal] for equal in (True, False)]
+    if same and differ: print(f"model and solver agree in {100 * len(same) / len(same + differ):.1f}% of the answers. The model is right in {100 * accuracy(same):.1f}% of them, and in {100 * accuracy(differ):.1f}% of the others")
     for benchmark in ("clauses", "us-states"):
         print(f"\n{benchmark:20}{'answers':>8}{'right':>8}{'F1 yes/no':>12}{'quote is in the law':>21}")
         for method in ("memory", "law"):
-            for language in LANGUAGES:
-                if not (own := pick(benchmark, method, language)): continue
+            for way in WAYS:
+                if not (own := pick(benchmark, method, way)): continue
                 both = f"{(f1(own, 'yes') + f1(own, 'no')) / 2:.3f}" if benchmark == "us-states" else ""
-                print(f"{method + ', ' + language:20}{len(own):8}{100 * accuracy(own):7.1f}%{both:>12}{100 * sum(int(r['right']) for r in own) / len(own):20.1f}%")
+                print(f"{method + ', ' + way:20}{len(own):8}{100 * accuracy(own):7.1f}%{both:>12}{100 * sum(int(r['right']) for r in own) / len(own):20.1f}%")
     print("\nclauses by place, right answers")
-    for place in PLACES: print(f"{PLACES[place][:22]:24}" + "  ".join(f"{method}, {language}: {sum(r['gold'] == r['answer'] for r in own)}/{len(own)}" for method in ("memory", "law") for language in LANGUAGES if (own := [r for r in pick("clauses", method, language) if r["group"] == place])))
+    for place in PLACES: print(f"{PLACES[place][:22]:24}" + "  ".join(f"{method}: {sum(r['gold'] == r['answer'] for r in own)}/{len(own)}" for method in ("memory", "law") if (own := [r for r in pick("clauses", method, "document") if r["group"] == place])))
     print("\ndifferences in points, with 95% range")
-    for name, a, b, measure in (("nda: solver - model, en", ("nda", "solver", "en"), ("nda", "model", "en"), accuracy), ("nda: solver - model, es", ("nda", "solver", "es"), ("nda", "model", "es"), accuracy),
-                                ("nda: es - en, model", ("nda", "model", "es"), ("nda", "model", "en"), accuracy), ("nda: es - en, solver", ("nda", "solver", "es"), ("nda", "solver", "en"), accuracy),
-                                ("nda: F1 contradiction, solver - model, en", ("nda", "solver", "en"), ("nda", "model", "en"), lambda r: f1(r, "Contradiction")),
-                                ("us-states: law - memory, en", ("us-states", "law", "en"), ("us-states", "memory", "en"), accuracy), ("us-states: law - memory, es", ("us-states", "law", "es"), ("us-states", "memory", "es"), accuracy),
-                                ("us-states: es - en, law", ("us-states", "law", "es"), ("us-states", "law", "en"), accuracy)):
-        if pick(*a) and pick(*b): print(f"{name:44}{difference(pick(*a), pick(*b), measure)}")
+    contradiction = lambda r: f1(r, "Contradiction")
+    for name, benchmark, a, b, measure in (("nda: solver - model", "nda", ("solver", "document"), ("model", "document"), accuracy), ("nda: solver - model, F1 contradiction", "nda", ("solver", "document"), ("model", "document"), contradiction),
+                                           ("nda: direct - document", "nda", ("model", "direct"), ("model", "document"), accuracy), ("nda: translate - document", "nda", ("model", "translate"), ("model", "document"), accuracy), ("nda: translate - direct", "nda", ("model", "translate"), ("model", "direct"), accuracy),
+                                           ("us-states: law - memory", "us-states", ("law", "document"), ("memory", "document"), accuracy), ("us-states: direct - document", "us-states", ("law", "direct"), ("law", "document"), accuracy), ("us-states: translate - document", "us-states", ("law", "translate"), ("law", "document"), accuracy)):
+        if pick(benchmark, *a) and pick(benchmark, *b): print(f"{name:40}{difference(pick(benchmark, *a), pick(benchmark, *b), measure)}")
 
 
 def main(mode):
@@ -317,11 +317,12 @@ def main(mode):
         histories = {name: laws.versions(name) for name in laws.LAWS}
         for item in laws.check_clauses(histories):
             law = "\n\n".join(f"[{name}] {text}" for name, text in laws.in_force(histories[item["law"]], item["contract_date"])["articles"].items())
-            jobs += [(clause, item, law, language, method) for language in LANGUAGES for method in ("memory", "law")]
-        jobs += [(state, item, language, method) for item in states() for language in LANGUAGES for method in ("memory", "law")]
-    jobs += [(nda, document, statements, language, method) for method in ("model", "solver") for language in LANGUAGES for document in documents]
+            jobs += [(clause, item, law, method) for method in ("memory", "law")]
+        jobs += [(state, item, way, "law") for item in states() for way in WAYS] + [(state, item, "document", "memory") for item in states()]
+    names = list(statements)
+    shown = {"document": statements, "direct": {name: STATEMENTS_ES[name] for name in names}, "translate": dict(zip(names, translate(TO_ENGLISH, [STATEMENTS_ES[name] for name in names])))}
+    jobs += [(nda, document, shown[way], way, method) for way, method in (("document", "model"), ("document", "solver"), ("direct", "model"), ("translate", "model")) for document in documents]
     with ThreadPoolExecutor(64) as pool:
-        list(pool.map(lambda document: sentences(document, "es"), documents))  # first, so that the two methods do not pay for it twice
         rows = [row for done in pool.map(lambda job: job[0](*job[1:]), jobs) for row in done]
     with open(HERE / ("results-benchmarks.csv" if mode == "test" else "data/results-dev.csv"), "w", newline="") as file:
         writer = csv.DictWriter(file, rows[0].keys())

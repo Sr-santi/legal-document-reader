@@ -28,6 +28,7 @@ Source of the diagram: [proposal.d2](proposal.d2). Solid border: works today. Da
 
 Most of these ideas come from [Open Math Harness](https://github.com/openmathmodel/open-math-harness), which checks mathematical proofs written by AI. We take the ideas, not its code.
 
+- **The document is never translated.** The analysis, the rules, the quotes and the proposed changes stay in the language of the document. The screen, the questions and the explanations are in the language of the user. An explanation always shows the original quote next to it. The keyword search needs the words of the document, so there the question is translated, never the contract.
 - **The approved model is frozen.** A change can never replace or soften it to pass the check.
 - **The original goes first.** If it already contradicts itself, we say so before any change.
 - **No hidden assumptions.** Anything not written in the contract is marked, and the final check refuses it until a person accepts it.
@@ -38,7 +39,7 @@ Most of these ideas come from [Open Math Harness](https://github.com/openmathmod
 ## Steps
 
 1. **Start the repository.** Done.
-2. **Answers with citations.** Measured in English and Spanish: [second experiment](../README.md#second-experiment-are-the-answers-of-a-model-right-in-english-and-spanish). Not in the reader yet.
+2. **Answers with citations.** Measured: [second experiment](../README.md#second-experiment-are-the-answers-of-a-model-right). Not in the reader yet.
 3. **Extract the contract model** from 5 short public contracts. A person reviews each rule next to its quote.
 4. **Find contradictions.** Insert known ones, and count those found and the false alarms. Compare with asking the language model alone. The first measure says that the solver is a second opinion, not the judge: it gave fewer false warnings, but not better answers.
 5. **Propose changes** on a copy. The original is never edited. Export a list of changes.

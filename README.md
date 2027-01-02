@@ -65,7 +65,7 @@ Three laws from [Legalize](https://github.com/legalize-dev/legalize), which save
 | Part | What it has | Where |
 |:--|:--|:--|
 | Real changes | 160 articles of the law of Spain before and after a reform. In 71 of them a period changes, such as "3 years" | `data/laws/changes.jsonl`, made by `laws.py` |
-| Clauses against the law | 30 invented clauses in English and Spanish with the answer and the exact quote: 15 invalid, 11 valid, 4 changed by the law | [law-clauses.json](law-clauses.json) |
+| Clauses against the law | 30 invented clauses, each in the language of its law, with the answer and the exact quote: 15 invalid, 11 valid, 4 changed by the law | [law-clauses.json](law-clauses.json) |
 
 "Changed by the law" means that the clause is allowed, but the law completes it. For example, a rental of one year in Spain can be extended by the tenant up to 5 years. Two clauses appear twice with different dates, because the law changed and so does the answer.
 
@@ -81,52 +81,62 @@ uv run python test_laws.py
 - From Colombia and England we only use the text in force. The history of Colombia in Legalize has gaps, and the versions of the English law only change the format.
 - Spain approved, cancelled and approved again a large reform between 30 September and 7 October 2026, so 97 of the 160 changes are from those days. Results must be shown by reform, and not only as one total.
 
-## Second experiment: are the answers of a model right, in English and Spanish?
+## Second experiment: are the answers of a model right?
 
-**Question.** Can a cheap model answer about contracts and laws and prove it with a quote? Does a logic solver (Z3) make it better? Does it work the same in Spanish?
+**A document is never translated.** It is read, analysed and quoted in the language in which it was written. Only the conversation with the user is in the language of the user.
 
-**Procedure.** One model, DeepSeek V4.1 Flash (version 1214), 1 January 2027. The prompts were adjusted on 20 other contracts.
+**Our benchmark** is this set of questions with known answers. **Our evaluation** is `bench.py`: it asks the questions, compares the answers, and gives the scores below.
 
-| Test | Size | Languages |
-|:--|:--|:--|
-| [ContractNLI](https://stanfordnlp.github.io/contract-nli/): does the contract support, contradict or not mention a statement? | 60 real confidentiality agreements (NDAs), 17 statements each | English, and a translation to Spanish made by the same model |
-| Our clauses: is it valid under the law of that place and date? | 30 clauses: Spain, Colombia, England | The clause in both languages, the law in its own |
-| [DeonticBench](https://huggingface.co/datasets/gydou/DeonticBench), housing: yes or no questions | 150 questions, 47 states and territories of the US | The question in both languages, the law in English |
+| Part | Questions | Documents | Who wrote the answers |
+|:--|--:|:--|:--|
+| [ContractNLI](https://stanfordnlp.github.io/contract-nli/): does the contract support, contradict or not mention a statement? | 1,020 | 60 real confidentiality agreements (NDAs), English | The authors of ContractNLI |
+| [DeonticBench](https://huggingface.co/datasets/gydou/DeonticBench), housing: yes or no | 150 | Laws of 47 states and territories of the US, English | The authors of DeonticBench |
+| Our clauses: is it valid under the law of that place and date? | 30 | Laws of Spain and Colombia, Spanish (20), and England, English (10) | Us. **Not reviewed yet** |
 
-**Contracts.** "Model" answers directly. "Solver" means that the model writes the rules of the contract and Z3 decides.
+**Procedure.** One model, DeepSeek V4.1 Flash (version 1214), 1 January 2027. The prompts were adjusted on 20 other contracts. "Solver" means that the model writes the rules of the contract and Z3 decides.
 
-| | Right answers | Contradictions (F1) | Real among its contradiction warnings | Cites a correct sentence* |
-|:--|--:|--:|--:|--:|
-| Model, English | **79.7%** | 0.593 | 73 of 147 | 98.9% |
-| Model, Spanish | **79.4%** | 0.604 | 71 of 136 | 98.7% |
-| Solver, English | 76.4% | 0.626 | 62 of 99 | 98.4% |
-| Solver, Spanish | 72.0% | 0.631 | 65 of 107 | 98.3% |
+| Score, in the language of the document | Model | Model and solver |
+|:--|--:|--:|
+| Right answers about contracts | **79.7%** | 76.4% |
+| Cites a correct sentence, when the answer is right | 98.9% | 98.4% |
+| Contradictions found | 73 of 99 | 62 of 99 |
+| Real among its contradiction warnings | 73 of 147 | 62 of 99 |
+| Contradictions, both things together (F1) | 0.593 | 0.626 |
 
-\* When the answer is right. Always choosing the most common answer would be right 46.5% of the time.
+Always choosing the most common answer would be right 46.5% of the time.
 
-**Laws.** "Memory" means that the model does not see the law.
+| Right answers about laws | Without the law | With the law |
+|:--|--:|--:|
+| States of the US | 72.0% | **88.0%** |
+| Spain, Colombia and England | 25 of 30 | **29 of 30** |
 
-| Right answers | Memory, English | Memory, Spanish | With the law, English | With the law, Spanish |
-|:--|--:|--:|--:|--:|
-| States of the US | 72.0% | 71.3% | **88.0%** | **86.7%** |
-| Our clauses | 27 of 30 | 25 of 30 | **29 of 30** | **29 of 30** |
+**A user who asks in Spanish about a document in English**
+
+| Right answers | Asks in English | Asks in Spanish | Asks in Spanish, and we translate the question first |
+|:--|--:|--:|--:|
+| Contracts | 79.7% | 80.0% | 80.2% |
+| States of the US | 88.0% | 86.0% | 84.0% |
 
 **Results**
-- **Giving the law to the model helps clearly:** 16.0 points more in the states of the US (95% range: 8.7 to 23.4), and 15.3 in Spanish (7.9 to 22.4).
-- **Spanish and English are similar** when the model answers directly: 0.3 points of difference in contracts (-4.5 to +2.7) and 1.3 in laws (-5.5 to +3.0).
-- **The solver does not give better answers.** It loses 3.3 points in English (-6.9 to +0.1) and 7.5 in Spanish (-11.9 to -3.4). Often the model writes a condition and does not connect it with the rest, so the solver cannot conclude anything.
-- **The solver gives fewer false warnings of contradiction,** but it also misses more. Its F1 is not clearly better: +3.3 points in English (-4.3 to +10.6).
-- **It can work as a second opinion.** In English the two agree in 80.4% of the answers, and then 85.9% are right. When they do not agree, the model is right in 54.5%: those are the ones to review first.
+- **Giving the law to the model helps clearly:** 16.0 points more in the states of the US (95% range: 8.7 to 23.4).
+- **The user can ask in Spanish about a document in English.** We found no clear loss: +0.3 points in contracts (-1.4 to +1.9) and -2.0 in laws (-6.4 to +2.6).
+- **Translating the question first does not help clearly:** +0.5 points in contracts (-1.1 to +2.0) and -4.0 in laws (-8.8 to +1.3), against asking in English.
+- **The solver does not give better answers:** -3.3 points (-6.9 to +0.1). Often the model writes a condition and does not connect it with the rest, so the solver cannot conclude anything. It gives fewer false warnings of contradiction, but it also misses more.
+- **The solver can work as a second opinion.** The two agree in 80.4% of the answers, and then 85.9% are right. When they do not agree, the model is right in 54.5%: those are the ones to review first.
 
 **Limits**
-- **Contradictions are still weak.** The model finds 73 of 99 in English, and half of its warnings are false.
-- The contracts in Spanish are translations, not real contracts from a Spanish-speaking country. The same model translated them. One of the 60 could not be translated, and its answers count as wrong.
-- Our clauses are few and easy: the model knows most of them from memory. Nobody else has reviewed their answers.
+- **There is no contract written in Spanish yet.** We did not find a public set with answers that we can download. In Spanish we only measure 20 clauses against two laws.
+- We did not measure a user who asks in English about a document in Spanish, or if the explanation in the language of the user is clear.
+- **Contradictions are still weak:** half of the warnings of the model are false.
+- The questions of the US in Spanish were translated by the same model, and the ones that we translate first go through two translations.
+- Our clauses are few and easy: the model knows most of them from memory.
 - The facts that each statement means for the solver were written by hand. A new kind of contract needs new ones.
 - We used 60 of the 123 test contracts to keep the cost low. The best result in the paper of ContractNLI, with a trained model and all the contracts, is 88.5%, so the two numbers cannot be compared exactly.
-- A quote counts only if it is copied exactly. In our clauses 54 of 60 passed; the other 6 join real parts of the law with "...".
+- A quote counts only if it is copied exactly. Some quotes of our clauses fail because they join real parts of the law with "...".
 
-Repeat it (about $1.60, with a limit of $1.90 in the code):
+An earlier version translated the contracts to Spanish. We removed it, because a translated contract is not what the user signed.
+
+Repeat it (the code stops at $1.98; all our runs together cost $1.85):
 
 ```sh
 uv run --group bench python bench.py report    # the tables, from results-benchmarks.csv, free
